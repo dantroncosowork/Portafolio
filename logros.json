@@ -1,5 +1,23 @@
 [
   {
+    "id": "2026-11-20-life-os-se-usa-en-dos-minutos-por-la",
+    "fecha": "2026-11-20",
+    "proyecto": "life-os",
+    "titulo": "Life OS: dos minutos por la mañana y cuarenta segundos por la noche",
+    "texto": "La app pasa de siete pestañas a cinco momentos del día. Por la mañana marcas cómo estás, a qué vas y tus tres tareas; por la noche, cómo fue cada meta y cierras el día. Todo queda en un registro por día, probado con una semana entera simulada.",
+    "hito": true,
+    "etapa": "Rediseño",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-11-20-life-os-se-usa-en-dos-minutos-por-la-1-manana-1281.png",
+      "capturas/life-os/2026-11-20-life-os-se-usa-en-dos-minutos-por-la-2-noche-cerrada-1281.png",
+      "capturas/life-os/2026-11-20-life-os-se-usa-en-dos-minutos-por-la-3-noche-375.png",
+      "capturas/life-os/2026-11-20-life-os-se-usa-en-dos-minutos-por-la-4-cajon-375.png"
+    ]
+  },
+  {
     "id": "2026-11-20-life-os-te-ensena-donde-va-tu-atencion",
     "fecha": "2026-11-20",
     "proyecto": "life-os",
