@@ -1,5 +1,24 @@
 [
   {
+    "id": "2026-11-21-importa-extractos-sin-duplicados-y-una",
+    "fecha": "2026-11-21",
+    "proyecto": "finance-os",
+    "titulo": "Importa extractos sin duplicados y una sola cifra de lo que te sobra",
+    "texto": "Al importar el extracto de Revolut, la app reconoce lo que ya tiene por cuenta, día e importe, aunque el banco haya renombrado el pocket o cambiado las descripciones, y te dice desde cuándo pedirlo. «Te sobra al mes» es ahora la misma cifra en Metas, Planificar y Simulaciones, con la salud del presupuesto justo debajo. Hecho con Claude Code, con pruebas que se ven fallar antes de darlas por buenas.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/finance-os/2026-11-21-importa-extractos-sin-duplicados-y-una-1-metas-1440.png",
+      "capturas/finance-os/2026-11-21-importa-extractos-sin-duplicados-y-una-2-importar-ya-importado-1440.png",
+      "capturas/finance-os/2026-11-21-importa-extractos-sin-duplicados-y-una-3-te-sobra-abierto-1440.png",
+      "capturas/finance-os/2026-11-21-importa-extractos-sin-duplicados-y-una-4-importar-1440.png",
+      "capturas/finance-os/2026-11-21-importa-extractos-sin-duplicados-y-una-6-metas-390.png"
+    ]
+  },
+  {
     "id": "2026-11-20-life-os-se-usa-en-dos-minutos-por-la",
     "fecha": "2026-11-20",
     "proyecto": "life-os",
