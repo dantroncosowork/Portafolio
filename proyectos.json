@@ -101,8 +101,20 @@
       "ia": [
         "Claude Code"
       ],
-      "url": null,
+      "url": "https://dantroncosowork.github.io/App-de-estudios/",
       "repo": "https://github.com/dantroncosowork/App-de-estudios"
+    },
+    {
+      "id": "organizador-proyectos",
+      "nombre": "Organizador de proyectos con IA",
+      "tipo": "app",
+      "estado": "en desarrollo",
+      "que": "App para organizar proyectos con ayuda de la IA. Recién empezada: cada avance irá apareciendo aquí.",
+      "ia": [
+        "Antigravity"
+      ],
+      "url": "https://dantroncosowork.github.io/Organizador-de-proyectos-con-IA/",
+      "repo": "https://github.com/dantroncosowork/Organizador-de-proyectos-con-IA"
     },
     {
       "id": "buscador-empleo",

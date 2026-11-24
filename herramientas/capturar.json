@@ -22,5 +22,8 @@
   },
   "agent-monitor": {
     "nunca": true
+  },
+  "organizador-proyectos": {
+    "url": "https://dantroncosowork.github.io/Organizador-de-proyectos-con-IA/"
   }
 }
