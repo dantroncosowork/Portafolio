@@ -93,6 +93,18 @@
       "url": null
     },
     {
+      "id": "app-de-estudios",
+      "nombre": "App de estudios",
+      "tipo": "app",
+      "estado": "en desarrollo",
+      "que": "App para organizar y seguir lo que estudio. Recién empezada: cada avance irá apareciendo aquí.",
+      "ia": [
+        "Claude Code"
+      ],
+      "url": null,
+      "repo": "https://github.com/dantroncosowork/App-de-estudios"
+    },
+    {
       "id": "buscador-empleo",
       "nombre": "Radar de empleo",
       "tipo": "automatizacion",
