@@ -1,5 +1,21 @@
 [
   {
+    "id": "2026-11-24-life-os-sincroniza-tus-datos-cifrados",
+    "fecha": "2026-11-24",
+    "proyecto": "life-os",
+    "titulo": "Life OS sincroniza tus datos cifrados entre todos tus aparatos",
+    "texto": "Entras con tu cuenta de Google y tus datos se cifran en el aparato antes de subir a Firebase: la nube solo ve texto ilegible. Si escribes en dos aparatos a la vez, incluso sin señal, Life OS lo junta sola registro a registro, sin preguntar y sin perder nada.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-11-24-life-os-sincroniza-tus-datos-cifrados-1-juntado-1281.png",
+      "capturas/life-os/2026-11-24-life-os-sincroniza-tus-datos-cifrados-2-pregunta-375.png"
+    ]
+  },
+  {
     "id": "2026-11-21-importa-extractos-sin-duplicados-y-una",
     "fecha": "2026-11-21",
     "proyecto": "finance-os",
