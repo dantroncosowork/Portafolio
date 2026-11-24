@@ -1,5 +1,22 @@
 [
   {
+    "id": "2026-11-24-life-os-estrena-el-diseno-morado-con",
+    "fecha": "2026-11-24",
+    "proyecto": "life-os",
+    "titulo": "Life OS estrena el diseño morado, con tema claro y oscuro",
+    "texto": "La app pasa al lenguaje visual de su prototipo: paleta morada, modo claro, oscuro o el del aparato, y la letra a elegir. Todo color sale de un tema y se mide su contraste en los dos modos; la pestaña de la compra se queda como estaba hasta su rediseño.",
+    "hito": true,
+    "etapa": "Rediseño",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-11-24-life-os-estrena-el-diseno-morado-con-1-semana-oscuro-1281.png",
+      "capturas/life-os/2026-11-24-life-os-estrena-el-diseno-morado-con-2-diario-claro-1281.png",
+      "capturas/life-os/2026-11-24-life-os-estrena-el-diseno-morado-con-3-dia-oscuro-375.png"
+    ]
+  },
+  {
     "id": "2026-11-24-life-os-sincroniza-tus-datos-cifrados",
     "fecha": "2026-11-24",
     "proyecto": "life-os",
