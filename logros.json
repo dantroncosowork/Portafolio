@@ -1,5 +1,22 @@
 [
   {
+    "id": "2026-11-30-life-os-ordena-tus-tareas-en-un-tablero",
+    "fecha": "2026-11-30",
+    "proyecto": "life-os",
+    "titulo": "Life OS ordena tus tareas en un tablero y te da el día en una pantalla",
+    "texto": "Una bandeja de tareas con prioridad, esfuerzo y fecha, que se ordena arrastrando cada una a su casilla, y una pantalla del día con tus tres tareas, una sola tarea fácil cuando vas sin energía y un sitio donde soltar las ideas para decidirlas dos días después. Hecho con Claude Code, con pruebas que recorren cada botón.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-11-30-life-os-ordena-tus-tareas-en-un-tablero-dia-1281.png",
+      "capturas/life-os/2026-11-30-life-os-ordena-tus-tareas-en-un-tablero-dia-375.png",
+      "capturas/life-os/2026-11-30-life-os-ordena-tus-tareas-en-un-tablero-tareas-1281.png"
+    ]
+  },
+  {
     "id": "2026-11-30-life-os-toma-las-formas-de-su-prototipo",
     "fecha": "2026-11-30",
     "proyecto": "life-os",
