@@ -1,5 +1,22 @@
 [
   {
+    "id": "2026-11-30-life-os-toma-las-formas-de-su-prototipo",
+    "fecha": "2026-11-30",
+    "proyecto": "life-os",
+    "titulo": "Life OS toma las formas de su prototipo: tarjetas suaves y barra limpia",
+    "texto": "Cada pantalla pasa a tres formas: tarjetas más redondeadas, botones de esquina suave y pastillas, con un botón principal grande y fácil de pulsar. La barra de los momentos del día queda sin cajas, subrayando dónde estás. Hecho con Claude Code, con pruebas que miden cada forma y que se rompen a propósito para demostrar que miden algo.",
+    "hito": false,
+    "etapa": "",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-11-30-life-os-toma-las-formas-de-su-prototipo-app-hoy-claro-1281.png",
+      "capturas/life-os/2026-11-30-life-os-toma-las-formas-de-su-prototipo-app-hoy-oscuro-375.png",
+      "capturas/life-os/2026-11-30-life-os-toma-las-formas-de-su-prototipo-app-metas-claro-1281.png"
+    ]
+  },
+  {
     "id": "2026-11-24-life-os-estrena-el-diseno-morado-con",
     "fecha": "2026-11-24",
     "proyecto": "life-os",
