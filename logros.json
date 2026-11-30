@@ -1,5 +1,24 @@
 [
   {
+    "id": "2026-11-30-life-os-te-planea-el-dia-y-hace-que-la",
+    "fecha": "2026-11-30",
+    "proyecto": "life-os",
+    "titulo": "Life OS te planea el día y hace que la pausa se cumpla",
+    "texto": "El día se arma solo con tu rutina y las citas de Google como anclas, y trabajas en bloques que se encadenan: tras cada uno, una pausa con temporizador que ocupa la pantalla y cuenta atrás en la pestaña del navegador. Por la noche cierras los bloques de un toque. Hecho con Claude Code, con pruebas automáticas que comprueban que el reloj sobrevive a recargar.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-11-30-life-os-te-planea-el-dia-y-hace-que-la-1-plan-1440.png",
+      "capturas/life-os/2026-11-30-life-os-te-planea-el-dia-y-hace-que-la-2-pausa-1440.png",
+      "capturas/life-os/2026-11-30-life-os-te-planea-el-dia-y-hace-que-la-3-noche-1440.png",
+      "capturas/life-os/2026-11-30-life-os-te-planea-el-dia-y-hace-que-la-1-plan-390.png",
+      "capturas/life-os/2026-11-30-life-os-te-planea-el-dia-y-hace-que-la-2-pausa-390.png"
+    ]
+  },
+  {
     "id": "2026-11-30-life-os-ordena-tus-tareas-en-un-tablero",
     "fecha": "2026-11-30",
     "proyecto": "life-os",
