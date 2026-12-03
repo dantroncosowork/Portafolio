@@ -1,5 +1,25 @@
 [
   {
+    "id": "2026-12-03-life-os-premia-lo-que-avanzas-y-te-deja",
+    "fecha": "2026-12-03",
+    "proyecto": "life-os",
+    "titulo": "Life OS premia lo que avanzas y te deja bajar el ritmo una semana",
+    "texto": "Una vitrina de recompensas pequeñas, medianas y grandes que se abren con lo que haces de verdad (un bloque de foco, una semana lograda, tres meses sin abandonar un camino) y que salen como estaciones en el dibujo de tu camino. Y una semana ligera, por cansancio, de premio o planeada, cuyos días no cuentan en tu contra. Hecho con Claude Code, con pruebas automáticas y sabotajes que comprueban cada regla.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-03-life-os-premia-lo-que-avanzas-y-te-deja-camino-estaciones-1440.png",
+      "capturas/life-os/2026-12-03-life-os-premia-lo-que-avanzas-y-te-deja-semana-escalera-1440.png",
+      "capturas/life-os/2026-12-03-life-os-premia-lo-que-avanzas-y-te-deja-semana-ligera-1440.png",
+      "capturas/life-os/2026-12-03-life-os-premia-lo-que-avanzas-y-te-deja-vitrina-1440.png",
+      "capturas/life-os/2026-12-03-life-os-premia-lo-que-avanzas-y-te-deja-semana-ligera-390.png",
+      "capturas/life-os/2026-12-03-life-os-premia-lo-que-avanzas-y-te-deja-vitrina-390.png"
+    ]
+  },
+  {
     "id": "2026-12-02-life-os-dibuja-tu-camino-como-ramas-y-te",
     "fecha": "2026-12-02",
     "proyecto": "life-os",
