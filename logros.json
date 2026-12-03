@@ -1,5 +1,25 @@
 [
   {
+    "id": "2026-12-03-life-os-une-lo-que-haces-cada-dia-con-tu",
+    "fecha": "2026-12-03",
+    "proyecto": "life-os",
+    "titulo": "Life OS une lo que haces cada día con tu meta grande",
+    "texto": "Arriba del todo hay una sola línea: tu montaña, con sus hitos como estaciones y un punto donde vas. Cada meta dice qué hito empuja, y sus pasos mueven el punto. Por la noche sale primero lo que empuja, para que en un mal día baste con eso.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-03-life-os-une-lo-que-haces-cada-dia-con-tu-linea-1440.png",
+      "capturas/life-os/2026-12-03-life-os-une-lo-que-haces-cada-dia-con-tu-camino-1440.png",
+      "capturas/life-os/2026-12-03-life-os-une-lo-que-haces-cada-dia-con-tu-noche-1440.png",
+      "capturas/life-os/2026-12-03-life-os-une-lo-que-haces-cada-dia-con-tu-rumbo-1440.png",
+      "capturas/life-os/2026-12-03-life-os-une-lo-que-haces-cada-dia-con-tu-linea-375.png",
+      "capturas/life-os/2026-12-03-life-os-une-lo-que-haces-cada-dia-con-tu-noche-375.png"
+    ]
+  },
+  {
     "id": "2026-12-03-life-os-premia-lo-que-avanzas-y-te-deja",
     "fecha": "2026-12-03",
     "proyecto": "life-os",
