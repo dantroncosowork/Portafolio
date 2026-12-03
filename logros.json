@@ -1,5 +1,23 @@
 [
   {
+    "id": "2026-12-03-tu-plan-a-10-anos-cambia-contigo-y-la",
+    "fecha": "2026-12-03",
+    "proyecto": "life-os",
+    "titulo": "Tu plan a 10 años cambia contigo, y la app te enseña cómo",
+    "texto": "La montaña lleva tus hitos hasta la cima, y una lupa enseña día a día dónde dudaste, dónde paraste y qué se repetía. Si vas por otro lado o cambias de cima, se dibuja, y puedes recorrer el plan etapa por etapa desde el primero.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-03-tu-plan-a-10-anos-cambia-contigo-y-la-1-montana-1440.png",
+      "capturas/life-os/2026-12-03-tu-plan-a-10-anos-cambia-contigo-y-la-2-dudas-1440.png",
+      "capturas/life-os/2026-12-03-tu-plan-a-10-anos-cambia-contigo-y-la-3-etapas-1440.png",
+      "capturas/life-os/2026-12-03-tu-plan-a-10-anos-cambia-contigo-y-la-4-movil-390.png"
+    ]
+  },
+  {
     "id": "2026-12-03-lo-que-ya-es-habito-pasa-a-tu-cuidado",
     "fecha": "2026-12-03",
     "proyecto": "life-os",
