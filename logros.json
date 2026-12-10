@@ -1,5 +1,22 @@
 [
   {
+    "id": "2026-12-10-life-os-se-convierte-en-tu-calendario",
+    "fecha": "2026-12-10",
+    "proyecto": "life-os",
+    "titulo": "Life OS se convierte en tu calendario, como Google Calendar",
+    "texto": "Al abrir el calendario, la app ocupa la pantalla entera: barra lateral con el mes pequeño, tus calendarios con su color y tus cosas de Life OS por capas, y una rejilla donde tocar un hueco crea un evento. En el móvil, cajón, vista de 3 días y botón de crear. Se mide contra un prototipo propio y se vuelve a la app con un toque.",
+    "hito": true,
+    "etapa": "Rediseño",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-10-life-os-se-convierte-en-tu-calendario-1-semana-ordenador.png",
+      "capturas/life-os/2026-12-10-life-os-se-convierte-en-tu-calendario-2-tres-dias-iphone.png",
+      "capturas/life-os/2026-12-10-life-os-se-convierte-en-tu-calendario-3-cajon-iphone.png"
+    ]
+  },
+  {
     "id": "2026-12-10-life-os-escribe-en-tu-google-calendar-y",
     "fecha": "2026-12-10",
     "proyecto": "life-os",
