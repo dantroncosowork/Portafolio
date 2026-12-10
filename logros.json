@@ -1,5 +1,23 @@
 [
   {
+    "id": "2026-12-10-life-os-sigue-cada-meta-semana-a-semana",
+    "fecha": "2026-12-10",
+    "proyecto": "life-os",
+    "titulo": "Life OS sigue cada meta semana a semana y guarda tus notas de referencia",
+    "texto": "Una tabla con cada meta de las últimas ocho semanas: qué salió, qué no y por qué, qué llevas arrastrando y qué te sale casi siempre. Cada meta abre su historia con tus propias notas. Y tus documentos en Markdown, como un mapa de lo que te frena, se leen dentro de la app en el móvil y en el ordenador.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-10-life-os-sigue-cada-meta-semana-a-semana-1-hilos-1440.png",
+      "capturas/life-os/2026-12-10-life-os-sigue-cada-meta-semana-a-semana-2-un-hilo-1440.png",
+      "capturas/life-os/2026-12-10-life-os-sigue-cada-meta-semana-a-semana-3-referencia-1440.png",
+      "capturas/life-os/2026-12-10-life-os-sigue-cada-meta-semana-a-semana-4-hilos-390.png"
+    ]
+  },
+  {
     "id": "2026-12-10-life-os-repasa-tu-mes-y-te-deja-parar",
     "fecha": "2026-12-10",
     "proyecto": "life-os",
