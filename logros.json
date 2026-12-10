@@ -1,5 +1,24 @@
 [
   {
+    "id": "2026-12-10-life-os-repasa-tu-mes-y-te-deja-parar",
+    "fecha": "2026-12-10",
+    "proyecto": "life-os",
+    "titulo": "Life OS repasa tu mes y te deja parar cuando no puedes más",
+    "texto": "Cada mes, seis preguntas de un toque, lo que pasó y lo que se repite en tus días buenos y flojos, y una sola cosa para el siguiente. Y un botón para parar: tapa la app diez minutos y, al volver, te ayuda a quedarte con menos. Con esto la primera versión completa de la app está terminada.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-10-life-os-repasa-tu-mes-y-te-deja-parar-1-mes-1440.png",
+      "capturas/life-os/2026-12-10-life-os-repasa-tu-mes-y-te-deja-parar-2-repite-1440.png",
+      "capturas/life-os/2026-12-10-life-os-repasa-tu-mes-y-te-deja-parar-3-parar-1440.png",
+      "capturas/life-os/2026-12-10-life-os-repasa-tu-mes-y-te-deja-parar-4-que-hacemos-1440.png",
+      "capturas/life-os/2026-12-10-life-os-repasa-tu-mes-y-te-deja-parar-5-con-cual-390.png"
+    ]
+  },
+  {
     "id": "2026-12-03-tu-plan-a-10-anos-cambia-contigo-y-la",
     "fecha": "2026-12-03",
     "proyecto": "life-os",
