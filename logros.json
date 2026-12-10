@@ -1,5 +1,21 @@
 [
   {
+    "id": "2026-12-10-life-os-escribe-en-tu-google-calendar-y",
+    "fecha": "2026-12-10",
+    "proyecto": "life-os",
+    "titulo": "Life OS escribe en tu Google Calendar y cuenta atrás tus fechas límite",
+    "texto": "Una pestaña de calendario con agenda, día, semana y mes, con tus bloques, metas y tareas encima de Google. Crea y cambia eventos enseñando antes exactamente qué va a cambiar, nunca borra, y busca huecos libres para una meta o una recompensa. Hecho con Claude Code y probado con Google simulado.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-10-life-os-escribe-en-tu-google-calendar-y-1-semana-ordenador.png",
+      "capturas/life-os/2026-12-10-life-os-escribe-en-tu-google-calendar-y-2-fechas-limite-movil.png"
+    ]
+  },
+  {
     "id": "2026-12-10-life-os-sigue-cada-meta-semana-a-semana",
     "fecha": "2026-12-10",
     "proyecto": "life-os",
