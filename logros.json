@@ -1,5 +1,22 @@
 [
   {
+    "id": "2026-12-11-life-os-ensena-tus-google-tasks-en-el",
+    "fecha": "2026-12-11",
+    "proyecto": "life-os",
+    "titulo": "Life OS enseña tus Google Tasks en el calendario y las marca hechas",
+    "texto": "Tus listas de Google Tasks salen en el calendario de Life OS, cada tarea en su día, con su ficha para marcarla hecha, cambiarla o crear otra, siempre enseñando antes qué va a cambiar y sin borrar nunca. Construido con Claude Code contra la API de Google Tasks, probada antes en una cuenta real para saber qué deja hacer de verdad.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-11-life-os-ensena-tus-google-tasks-en-el-1-semana-con-tareas-ordenador.png",
+      "capturas/life-os/2026-12-11-life-os-ensena-tus-google-tasks-en-el-2-ficha-de-tarea-ordenador.png",
+      "capturas/life-os/2026-12-11-life-os-ensena-tus-google-tasks-en-el-3-tarea-nueva-iphone.png"
+    ]
+  },
+  {
     "id": "2026-12-10-life-os-se-convierte-en-tu-calendario",
     "fecha": "2026-12-10",
     "proyecto": "life-os",
