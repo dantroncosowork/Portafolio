@@ -1,5 +1,20 @@
 [
   {
+    "id": "2026-12-11-life-os-pinta-tus-eventos-con-sus",
+    "fecha": "2026-12-11",
+    "proyecto": "life-os",
+    "titulo": "Life OS pinta tus eventos con sus colores de Google y suma relojes del mundo",
+    "texto": "El calendario de Life OS rellena cada evento con su color de Google, con la letra elegida para leerse bien, y enseña relojes de otras ciudades con el cambio de hora resuelto solo. Conectar Google es ahora un solo botón que pide leer, escribir y tus tareas a la vez. Hecho con Claude Code, con pruebas automáticas que se ponen en rojo si algo se rompe.",
+    "hito": false,
+    "etapa": "",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-11-life-os-pinta-tus-eventos-con-sus-calendario-colores-relojes.png"
+    ]
+  },
+  {
     "id": "2026-12-11-life-os-ensena-tus-google-tasks-en-el",
     "fecha": "2026-12-11",
     "proyecto": "life-os",
