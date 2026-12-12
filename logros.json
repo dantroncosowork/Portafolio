@@ -1,5 +1,25 @@
 [
   {
+    "id": "2026-12-13-habitos-que-explican-cada-mes-y-un-solo",
+    "fecha": "2026-12-13",
+    "proyecto": "finance-os",
+    "titulo": "Hábitos que explican cada mes, y un solo reparto del sueldo",
+    "texto": "Hábitos enseña cuántos límites cumpliste, tus rachas y cómo vas este mes; al pulsar un mes se ve en qué se fue el dinero y puedes dejar una nota. El reparto del sueldo se decide en una sola tabla, en euros o en porcentaje, junto a lo que gastas y lo que sugiere el plan, y los gastos que aún dudas se apuntan aparte, sin contar. Hecho con Claude Code a partir de maquetas, con pruebas que se ven fallar antes de darlas por buenas.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/finance-os/2026-12-13-habitos-que-explican-cada-mes-y-un-solo-62a-planificar-1440.png",
+      "capturas/finance-os/2026-12-13-habitos-que-explican-cada-mes-y-un-solo-62b-casilla-abierta-1440.png",
+      "capturas/finance-os/2026-12-13-habitos-que-explican-cada-mes-y-un-solo-62b-habitos-1440.png",
+      "capturas/finance-os/2026-12-13-habitos-que-explican-cada-mes-y-un-solo-62b-pensando-1440.png",
+      "capturas/finance-os/2026-12-13-habitos-que-explican-cada-mes-y-un-solo-62a-planificar-390.png",
+      "capturas/finance-os/2026-12-13-habitos-que-explican-cada-mes-y-un-solo-62b-habitos-390.png"
+    ]
+  },
+  {
     "id": "2026-12-11-life-os-pinta-tus-eventos-con-sus",
     "fecha": "2026-12-11",
     "proyecto": "life-os",
