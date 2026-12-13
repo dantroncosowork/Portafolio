@@ -1,5 +1,21 @@
 [
   {
+    "id": "2026-12-13-una-ia-propone-como-ordenar-tu-bandeja",
+    "fecha": "2026-12-13",
+    "proyecto": "life-os",
+    "titulo": "Una IA propone cómo ordenar tu bandeja de Trello",
+    "texto": "Life OS lee las tarjetas que tiraste sin ordenar y tus propias normas, y propone para cada una título, etiqueta, prioridad, lista, fecha y pasos. Corriges con un toque y sólo entonces se escribe en Trello; nunca borra nada.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-13-una-ia-propone-como-ordenar-tu-bandeja-1-inbox-1440.png",
+      "capturas/life-os/2026-12-13-una-ia-propone-como-ordenar-tu-bandeja-2-inbox-390.png"
+    ]
+  },
+  {
     "id": "2026-12-13-habitos-que-explican-cada-mes-y-un-solo",
     "fecha": "2026-12-13",
     "proyecto": "finance-os",
