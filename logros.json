@@ -1,5 +1,22 @@
 [
   {
+    "id": "2026-12-14-una-frase-cambia-a-la-vez-trello-el",
+    "fecha": "2026-12-14",
+    "proyecto": "life-os",
+    "titulo": "Una frase cambia a la vez Trello, el calendario y las tareas",
+    "texto": "Se escribe o se dicta qué hay que cambiar y la IA lo convierte en una lista con el antes y el después: se marca, se aplica y nada se borra. También parte en pasos cualquier tarjeta atascada. Hecho con Claude Code, con pruebas que se comprobaron rompiendo la app a propósito.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-14-una-frase-cambia-a-la-vez-trello-el-1-pideselo-1440.png",
+      "capturas/life-os/2026-12-14-una-frase-cambia-a-la-vez-trello-el-2-colores-1440.png",
+      "capturas/life-os/2026-12-14-una-frase-cambia-a-la-vez-trello-el-3-pideselo-390.png"
+    ]
+  },
+  {
     "id": "2026-12-13-una-ia-propone-como-ordenar-tu-bandeja",
     "fecha": "2026-12-13",
     "proyecto": "life-os",
