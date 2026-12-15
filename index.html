@@ -188,7 +188,19 @@
   .app .vista h3 { font-size: 22px; line-height: 1.2; margin: 14px 0 4px; }
   .app .vista .cuando { color: var(--gris); font-size: 14px; margin-bottom: 8px; }
   .app .vista p { margin: 0; max-width: 64ch; }
+  .app .vista img.grande { cursor: zoom-in; }
   .app .vista .aparte { display: inline-block; margin-top: 12px; font-size: 14px; }
+  /* El visor: la captura a pantalla completa, sin salir de la página. Su barra, con «Cerrar», no se va nunca. */
+  .visor { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--negro); color: var(--papel); }
+  .visor[open] { display: flex; flex-direction: column; }
+  .visor .mando { flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--activa); color: var(--negro); border-bottom: 2px solid var(--negro); }
+  .visor .mando b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .visor .mando button { min-width: 44px; height: 44px; padding: 0 12px; border: 2px solid var(--negro); background: var(--papel); color: var(--negro); font: 700 16px 'Atkinson Hyperlegible', sans-serif; cursor: pointer; flex-shrink: 0; }
+  .visor .mando button:focus-visible { outline-color: var(--negro); }
+  .visor .lienzo { flex: 1; min-height: 0; overflow: auto; display: flex; padding: 12px; overscroll-behavior: contain; }
+  .visor .lienzo > * { margin: auto; display: block; max-width: 100%; max-height: 100%; }
+  .visor .lienzo img { cursor: zoom-in; }
+  .visor .lienzo.real img { max-width: none; max-height: none; cursor: zoom-out; }
   .app .vacia { border: 2px dashed var(--gris); padding: 28px; color: var(--gris); }
   .app .mini { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
   .app .mini button { padding: 0; border: 2px solid transparent; background: #000; cursor: pointer; position: relative; }
@@ -256,6 +268,10 @@
 </footer>
 <div class="menu" id="menu" role="dialog" aria-label="Inicio" hidden></div>
 <aside class="centro" id="centro" aria-label="Centro de avisos" inert><div class="pila" id="pila"></div><div class="tarjeta llamada" id="llamada" hidden></div></aside>
+<dialog class="visor" id="visor" aria-label="Captura a tamaño completo">
+  <div class="mando"><b id="visorTitulo"></b><button type="button" data-paso="-1" aria-label="Anterior">←</button><button type="button" data-paso="1" aria-label="Siguiente">→</button><button type="button" data-salir autofocus>✕ Cerrar</button></div>
+  <div class="lienzo" id="visorLienzo"></div>
+</dialog>
 <noscript><p>Este portafolio abre cada proyecto en su ventana, y para eso necesita JavaScript. Todo lo que enseña está también en <a href="proyectos.json">proyectos.json</a> y <a href="logros.json">logros.json</a>.</p></noscript>
 
 <script>
@@ -637,10 +653,49 @@ var pantalla = (function () {
         return '<button type="button" data-medio="' + esc(s) + '" aria-current="' + (i === 0) + '" aria-label="' + (esVideo(s) ? 'Vídeo ' : 'Captura ') + (i + 1) + '">' +
           (esVideo(s) ? '<video src="' + esc(s) + '" muted playsinline preload="metadata"></video><span class="play" aria-hidden="true">▶</span>' : '<img src="' + esc(s) + '" alt="">') + '</button>';
       }).join('') + '</div>' : '') +
-      (cs.length ? '<a class="aparte" href="' + esc(cs[0]) + '" target="_blank" rel="noopener">Abrir aparte, a tamaño completo</a>' : '') +
+      (cs.length ? '<a class="aparte" href="' + esc(cs[0]) + '" target="_blank" rel="noopener">Ver a tamaño completo</a>' : '') +
       '<h3>' + esc(l.titulo) + '</h3><div class="cuando">' + fecha(l.fecha) + (l.ia && l.ia.length ? ', hecho con ' + esc(l.ia.join(' y ')) : '') + '</div>' +
       (l.texto ? '<p>' + esc(l.texto) + '</p>' : '');
   }
+
+  // El visor. Se sale con «Cerrar», con Esc, tocando fuera de la captura o con Atrás: al abrirse deja
+  // una entrada en el historial, que en el móvil es lo primero que se pulsa para volver.
+  var visor = document.getElementById('visor'), lienzoVisor = document.getElementById('visorLienzo'), serie = [], cual = 0, tituloSerie = '';
+  function pintarVisor() {
+    var s = serie[cual];
+    document.getElementById('visorTitulo').textContent = (serie.length > 1 ? (cual + 1) + ' de ' + serie.length + ' · ' : '') + tituloSerie;
+    visor.querySelectorAll('[data-paso]').forEach(function (b) { b.hidden = serie.length < 2; });
+    lienzoVisor.classList.remove('real');
+    lienzoVisor.innerHTML = esVideo(s)
+      ? '<video src="' + esc(s) + '" controls playsinline></video>'
+      : '<img src="' + esc(s) + '" alt="' + esc('Captura: ' + tituloSerie) + '">';
+  }
+  function pasarVisor(n) { if (serie.length > 1) { cual = (cual + n + serie.length) % serie.length; pintarVisor(); } }
+  function verCompleta(v) {
+    var src = v.querySelector('.aparte').getAttribute('href'), minis = [].slice.call(v.querySelectorAll('[data-medio]'));
+    serie = minis.length ? minis.map(function (b) { return b.dataset.medio; }) : [src];
+    cual = Math.max(0, serie.indexOf(src));
+    tituloSerie = v.querySelector('.vista h3').textContent;
+    var video = v.querySelector('.medio video'); if (video) video.pause();
+    pintarVisor(); visor.showModal();
+    history.pushState({ visor: true }, '');
+  }
+  visor.addEventListener('close', function () {
+    lienzoVisor.innerHTML = ''; // y con él se para el vídeo
+    if (history.state && history.state.visor) history.back();
+  });
+  addEventListener('popstate', function () { if (visor.open) visor.close(); });
+  visor.addEventListener('click', function (e) {
+    var paso = e.target.closest('[data-paso]');
+    if (paso) pasarVisor(+paso.dataset.paso);
+    else if (e.target.closest('[data-salir]') || e.target === lienzoVisor) visor.close();
+    else if (e.target.matches('.lienzo img')) lienzoVisor.classList.toggle('real'); // encajada, o píxel a píxel
+  });
+  visor.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'VIDEO') return; // ahí las flechas adelantan el vídeo
+    if (e.key === 'ArrowLeft') pasarVisor(-1);
+    if (e.key === 'ArrowRight') pasarVisor(1);
+  });
 
   function alFrente(v) {
     v.style.zIndex = ++capa;
@@ -712,6 +767,8 @@ var pantalla = (function () {
     var t = e.target.closest('[data-todos]');
     if (t) { var vt = t.closest('.ventana'); verTodos[vt.dataset.v] = !verTodos[vt.dataset.v]; pintarHistoria(vt); return; }
     var l = e.target.closest('[data-logro]'); if (l) { verLogro(l.closest('.ventana'), l.dataset.logro); return; }
+    var g = e.target.closest('.aparte, .medio img');
+    if (g && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); verCompleta(g.closest('.ventana')); return; } // con Ctrl, en otra pestaña
     var m = e.target.closest('[data-medio]');
     if (m) {
       var v = m.closest('.ventana');
@@ -721,6 +778,7 @@ var pantalla = (function () {
     }
   });
   document.addEventListener('keydown', function (e) {
+    if (visor.open) return; // ese Esc cierra el visor, no la ventana de debajo
     if (e.key === 'Escape' && !menu.hidden) { menuAbierto(false); inicio.focus(); return; }
     if (e.key === 'Escape' && fijo) { fijar(false); hora.focus(); return; }
     if (e.key === 'Escape') { var act = document.querySelector('.ventana.activa'); if (act) cerrar(act); }
