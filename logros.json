@@ -1,5 +1,22 @@
 [
   {
+    "id": "2026-12-15-life-os-te-lleva-el-dia-tu-lista-hoy-de",
+    "fecha": "2026-12-15",
+    "proyecto": "life-os",
+    "titulo": "Life OS te lleva el día: tu lista Hoy de Trello y un guardián del tope",
+    "texto": "Un botón trae tu lista Hoy de Trello, y cada tarjeta se trabaja en un bloque con su reloj, su checklist y dónde te quedaste, que vuelve a Trello. Si el día no da para todo, un guardián lo dice con cifras y propone qué sacar, y con poca energía te deja quedarte con una sola. Hecho con Claude Code, con reglas a la vista y sin IA salvo el asistente, que ve tu carga pero nunca tu ánimo.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-15-life-os-te-lleva-el-dia-tu-lista-hoy-de-1-guardian.png",
+      "capturas/life-os/2026-12-15-life-os-te-lleva-el-dia-tu-lista-hoy-de-2-bloque-con-tarjeta.png",
+      "capturas/life-os/2026-12-15-life-os-te-lleva-el-dia-tu-lista-hoy-de-3-bateria-baja.png"
+    ]
+  },
+  {
     "id": "2026-12-14-una-frase-cambia-a-la-vez-trello-el",
     "fecha": "2026-12-14",
     "proyecto": "life-os",
