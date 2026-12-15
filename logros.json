@@ -1,5 +1,22 @@
 [
   {
+    "id": "2026-12-15-el-calendario-de-life-os-se-lee-de-un",
+    "fecha": "2026-12-15",
+    "proyecto": "life-os",
+    "titulo": "El calendario de Life OS se lee de un vistazo, como Google Calendar",
+    "texto": "Lo que dura varios días es una barra que los cruza, y lo que va por horas, un punto con su hora: lo importante se encuentra sin abrir cada día. Los cambios van y vuelven con Google Calendar, y la lista de mañana sale sola de Trello. Hecho con Claude Code, midiendo una captura de Google para igualar sus proporciones.",
+    "hito": true,
+    "etapa": "Rediseño",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-15-el-calendario-de-life-os-se-lee-de-un-1-mes-1440.png",
+      "capturas/life-os/2026-12-15-el-calendario-de-life-os-se-lee-de-un-2-semana-1440.png",
+      "capturas/life-os/2026-12-15-el-calendario-de-life-os-se-lee-de-un-3-mes-390.png"
+    ]
+  },
+  {
     "id": "2026-12-15-trello-conectado-con-gemini-mesa-diaria",
     "fecha": "2026-12-15",
     "proyecto": "trello-gemini",
