@@ -97,11 +97,11 @@
       "nombre": "App de estudios",
       "tipo": "app",
       "estado": "en desarrollo",
-      "que": "App para organizar y seguir lo que estudio. Recién empezada: cada avance irá apareciendo aquí.",
+      "que": "Extensión de Chrome (Manifest V3) para estudiar sin dispersarse: notas flotantes sobre cualquier reproductor web, línea de tiempo por video, etiquetas automáticas por plataforma, grupos de pestañas y exportación directa a Gemini Notebook.",
       "ia": [
-        "Claude Code"
+        "Antigravity"
       ],
-      "url": "https://dantroncosowork.github.io/App-de-estudios/",
+      "url": null,
       "repo": "https://github.com/dantroncosowork/App-de-estudios"
     },
     {
@@ -133,12 +133,14 @@
       "id": "trello-gemini",
       "nombre": "Trello + Gemini",
       "tipo": "automatizacion",
-      "estado": "en pruebas",
-      "que": "Automatizaciones de Trello conectadas a la API de Gemini.",
+      "estado": "en uso",
+      "que": "Ecosistema de productividad y agente autónomo en Trello conectado a la API de Gemini, Google Search, Google Calendar y Google Drive: investiga ideas con costes reales, las ordena por semáforo y estructura la ejecución diaria en bloques de 45 minutos.",
+      "historia": "Lo empecé porque mi Trello y mis calendarios se me iban de las manos: acumulaba decenas de ideas a medio pensar, trámites estancados y horarios superpuestos hasta acabar paralizado. Necesitaba un sistema que no dependiera de recordar reglas ni de pasar horas organizando. Terminó convirtiéndose en un ecosistema sin solapes: una mesa diaria con topes visibles, rutinas que bajan solas a Hoy, calendario en capas y un agente en Python con Gemini que investiga ideas en internet, calcula su viabilidad y devuelve pasos de 45 minutos.",
       "ia": [
-        "Gemini"
+        "Gemini",
+        "Antigravity"
       ],
-      "url": null
+      "url": "casos/trello-gemini.html"
     },
     {
       "id": "tamagotchi",

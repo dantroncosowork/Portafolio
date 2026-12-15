@@ -1,5 +1,41 @@
 [
   {
+    "id": "2026-12-15-trello-conectado-con-gemini-mesa-diaria",
+    "fecha": "2026-12-15",
+    "proyecto": "trello-gemini",
+    "titulo": "Trello conectado con Gemini: mesa diaria, semáforo e informes solos",
+    "texto": "Un agente en Python vigila la lista de ideas pendientes, busca costes y viabilidad en internet con Gemini y Google Search, deja en cada tarjeta su informe con checklist de bloques de 45 minutos y las ordena por semáforo (verde, amarillo y rojo). El resto del tablero trabaja con topes visibles, rutinas que bajan solas a Hoy, marcapáginas vivo y reglas de Butler, siempre sin permisos de borrado. Capturas tomadas sobre un tablero de demostración con datos simulados.",
+    "hito": true,
+    "revisadoPorDaniel": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Gemini",
+      "Antigravity"
+    ],
+    "capturas": [
+      "capturas/trello-gemini/2026-12-15-trello-conectado-con-gemini-mesa-diaria-1-mesa-diaria-1440.png",
+      "capturas/trello-gemini/2026-12-15-trello-conectado-con-gemini-mesa-diaria-2-laboratorio-semaforo-1440.png",
+      "capturas/trello-gemini/2026-12-15-trello-conectado-con-gemini-mesa-diaria-3-informe-gemini-tarjeta-1440.png"
+    ]
+  },
+  {
+    "id": "2026-12-15-notas-flotantes-sobre-cualquier-video",
+    "fecha": "2026-12-15",
+    "proyecto": "app-de-estudios",
+    "titulo": "Notas flotantes sobre cualquier video, línea de tiempo y Tab Groups",
+    "texto": "Ahora puedes tomar notas rápidas sin salir de pantalla completa sobre cualquier reproductor web (YouTube, Coursera, AWS o iframes embebidos): el video se pausa, guarda el segundo exacto y se reanuda al instante. Todas las notas de un mismo video se agrupan en una línea de tiempo cronológica con etiquetas automáticas por plataforma, marca de «Me quedé aquí», triaje hacia Gemini Notebook y lanzamiento en un clic como Chrome Tab Groups. Construida como extensión de Chrome Manifest V3 con Antigravity.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Antigravity"
+    ],
+    "capturas": [
+      "capturas/app-de-estudios/2026-12-15-notas-flotantes-sobre-cualquier-video-1-nota-flotante-video-1440.png",
+      "capturas/app-de-estudios/2026-12-15-notas-flotantes-sobre-cualquier-video-2-linea-tiempo-biblioteca.png",
+      "capturas/app-de-estudios/2026-12-15-notas-flotantes-sobre-cualquier-video-3-tab-group-chrome.png"
+    ]
+  },
+  {
     "id": "2026-12-15-ejecutor-unificado-de-empleo-networking",
     "fecha": "2026-12-15",
     "proyecto": "buscador-empleo",

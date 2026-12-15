@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trello + Gemini · Caso de estudio · Daniel OS</title>
+<meta name="description" content="Por qué nació este sistema conectado de Trello, Gemini API, Google Calendar y Drive, cómo funciona por dentro y qué resolvió.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --mesa: #26292D;
+    --papel: #F8F8F6;
+    --negro: #0E0F10;
+    --activa: #6EE7B7;
+    --inactiva: #D5D7D9;
+    --gris: #54575B;
+    --raya: #D0D2D4;
+    --sombra: 6px 6px 0 rgba(0, 0, 0, 0.35);
+    --sombra-chica: 4px 4px 0 rgba(0, 0, 0, 0.3);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px 16px 56px;
+    background: var(--mesa);
+    color: var(--negro);
+    font: 400 16px/1.55 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
+  }
+  :focus-visible { outline: 3px solid var(--activa); outline-offset: 2px; }
+  a { color: var(--negro); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+  .ventana {
+    max-width: 1040px;
+    margin: 0 auto;
+    background: var(--papel);
+    border: 2px solid var(--negro);
+    box-shadow: var(--sombra);
+  }
+  .barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--activa);
+    border-bottom: 2px solid var(--negro);
+  }
+  .barra-titulo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border: 2px solid var(--negro);
+    background: var(--papel);
+    color: var(--negro);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--negro);
+  }
+  .btn:hover { background: var(--inactiva); }
+  .btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--negro); }
+
+  .contenido { padding: 24px 22px 28px; display: grid; gap: 28px; }
+  @media (max-width: 640px) { .contenido { padding: 18px 14px 22px; gap: 22px; } }
+
+  .etiqueta {
+    display: inline-block;
+    padding: 3px 10px;
+    border: 2px solid var(--negro);
+    background: var(--activa);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  h1 { margin: 10px 0 8px; font-size: clamp(25px, 4vw, 34px); line-height: 1.15; }
+  h2 { margin: 0 0 10px; font-size: 20px; line-height: 1.25; border-bottom: 2px solid var(--raya); padding-bottom: 6px; }
+  h3 { margin: 0 0 6px; font-size: 16px; line-height: 1.3; }
+  p { margin: 0 0 10px; }
+  p:last-child { margin-bottom: 0; }
+  .lead { font-size: 17px; color: var(--negro); max-width: 74ch; }
+  .muted { color: var(--gris); font-size: 14.5px; }
+
+  .metricas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .metrica {
+    padding: 12px 14px;
+    border: 2px solid var(--negro);
+    background: #fff;
+    box-shadow: var(--sombra-chica);
+  }
+  .metrica strong { display: block; font-size: 22px; line-height: 1.15; }
+  .metrica span { display: block; font-size: 13.5px; color: var(--gris); margin-top: 4px; }
+
+  .dos-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .caja {
+    padding: 16px;
+    border: 2px solid var(--negro);
+    background: #fff;
+    box-shadow: var(--sombra-chica);
+  }
+  .caja.antes { background: #F1F1EE; }
+  .caja.despues { background: #ECFDF5; }
+  .caja ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14.5px; }
+
+  /* Mapa interactivo */
+  .escenarios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .esc-btn {
+    padding: 8px 12px;
+    border: 2px solid var(--negro);
+    background: #fff;
+    color: var(--negro);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .esc-btn:hover { background: var(--inactiva); }
+  .esc-btn[aria-pressed="true"] {
+    background: var(--activa);
+    box-shadow: 3px 3px 0 var(--negro);
+  }
+  .nodos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .nodo {
+    padding: 12px;
+    border: 2px solid var(--negro);
+    background: #fff;
+    transition: background-color 140ms ease, opacity 140ms ease, transform 140ms ease;
+  }
+  .nodo b { display: block; font-size: 14.5px; margin-bottom: 3px; }
+  .nodo small { display: block; font-size: 13px; color: var(--gris); line-height: 1.35; }
+  .nodo.activo {
+    background: var(--activa);
+    box-shadow: 4px 4px 0 var(--negro);
+    transform: translateY(-2px);
+  }
+  .nodo.activo small { color: var(--negro); }
+  .nodo.apagado { opacity: 0.42; }
+  .ruta-detalle {
+    padding: 14px 16px;
+    border: 2px solid var(--negro);
+    background: #fff;
+    font-size: 15px;
+  }
+  .ruta-detalle strong { display: block; margin-bottom: 4px; }
+
+  /* Pipeline Python + Gemini */
+  .pasos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+  }
+  .paso {
+    padding: 12px;
+    border: 2px solid var(--negro);
+    background: #fff;
+  }
+  .paso-num {
+    display: inline-block;
+    padding: 2px 8px;
+    background: var(--activa);
+    border: 1.5px solid var(--negro);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .paso p { font-size: 13.5px; color: var(--gris); }
+
+  .tres-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  /* Capturas */
+  .galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  figure.cap {
+    margin: 0;
+    border: 2px solid var(--negro);
+    background: #fff;
+    box-shadow: var(--sombra-chica);
+    display: flex;
+    flex-direction: column;
+  }
+  figure.cap button.zoom-btn {
+    padding: 0;
+    border: 0;
+    border-bottom: 2px solid var(--negro);
+    background: #111;
+    cursor: zoom-in;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+  }
+  figure.cap img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top left;
+  }
+  figure.cap figcaption { padding: 12px 14px; font-size: 14px; }
+  figure.cap figcaption strong { display: block; margin-bottom: 4px; font-size: 15px; }
+
+  .cierre {
+    padding: 18px;
+    border: 2px solid var(--negro);
+    background: #ECFDF5;
+    box-shadow: var(--sombra-chica);
+  }
+  .pie {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 2px solid var(--raya);
+    font-size: 14px;
+    color: var(--gris);
+  }
+
+  dialog#visor {
+    max-width: min(94vw, 1180px);
+    padding: 0;
+    border: 2px solid var(--negro);
+    background: var(--papel);
+    box-shadow: var(--sombra);
+  }
+  dialog#visor::backdrop { background: rgba(14, 15, 16, 0.78); }
+  .visor-barra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    background: var(--activa);
+    border-bottom: 2px solid var(--negro);
+    font-weight: 700;
+  }
+  .visor-img { display: block; max-width: 100%; max-height: 78vh; margin: 0 auto; background: #111; }
+  .visor-pie { padding: 10px 14px; font-size: 14px; border-top: 2px solid var(--raya); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nodo, .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main class="ventana">
+  <header class="barra">
+    <span class="barra-titulo">🧩 Trello + Gemini · Caso de estudio</span>
+    <a class="btn" href="../index.html">← Volver a Daniel OS</a>
+  </header>
+
+  <div class="contenido">
+    <!-- 1. EL PORQUÉ -->
+    <section aria-labelledby="sec-porque">
+      <span class="etiqueta">Historia y arquitectura del sistema</span>
+      <h1 id="sec-porque">De un tablero saturado a un ecosistema conectado con IA</h1>
+      <p class="lead">
+        Este proyecto nació de un problema muy concreto: mi propio Trello y mis calendarios me estaban generando más ruido que claridad. Acumulaba ideas largas sin filtro, trámites pendientes que se quedaban atascados semanas y varios calendarios superpuestos hasta acabar paralizado.
+      </p>
+      <p>
+        Necesitaba ayuda para diseñar un sistema que <strong>no dependiera de tener buena memoria</strong> ni de pasar los domingos ordenando tarjetas a mano. La conclusión fue separar cada herramienta por su único trabajo y conectar un agente en Python con Gemini API que hace el trabajo pesado sin permisos destructivos.
+      </p>
+
+      <div class="metricas">
+        <div class="metrica"><strong>Hoy ≤ 3 · Sem ≤ 5</strong><span>Topes visibles para no abrir 10 frentes a la vez</span></div>
+        <div class="metrica"><strong>Bloques ≤ 45 min</strong><span>La IA trocea proyectos densos en pasos cerrables</span></div>
+        <div class="metrica"><strong>0 DELETE en API</strong><span>El script y la app crean o mueven, nunca borran</span></div>
+        <div class="metrica"><strong>~15 s por idea</strong><span>Búsqueda web en vivo frente a 1–2 h manuales</span></div>
+      </div>
+    </section>
+
+    <!-- 2. ANTES VS DESPUÉS -->
+    <section aria-labelledby="sec-antes-despues">
+      <h2 id="sec-antes-despues">Qué problema resolvía (Antes → Después)</h2>
+      <div class="dos-col">
+        <article class="caja antes">
+          <h3>❌ Antes: confusión y fricción de arranque</h3>
+          <ul>
+            <li>Ideas buenas mezcladas con compras, citas médicas y tareas grandes de varios meses.</li>
+            <li>Tarjetas llenas de enlaces e imágenes sin un paso claro para saber por dónde retomarlas.</li>
+            <li>Varios calendarios activos a la vez creando vista mensual ilegible y cambios bruscos de contexto.</li>
+            <li>Si dejaba de mirar el tablero unos días, volvía la sensación de desorden y costaba arrancar.</li>
+          </ul>
+        </article>
+        <article class="caja despues">
+          <h3>✅ Después: reglas claras y cero memoria</h3>
+          <ul>
+            <li><strong>Captura cruda:</strong> todo cae sin etiquetas al <em>Inbox</em> y se clasifica en una ventana fija el domingo.</li>
+            <li><strong>Fecha = «el día que lo hago»:</strong> regla automática a las 07:30 sube a <em>Hoy</em> lo que toca ese día.</li>
+            <li><strong>Marcapáginas vivo:</strong> campo visible <code>📍 Me quedé en</code> + <code>Status</code> de 3 estados para retomar en 5 segundos.</li>
+            <li><strong>Incubadora separada:</strong> un tablero aparte donde Python + Gemini investigan ideas nuevas en segundo plano.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. MAPA INTERACTIVO DE CONEXIONES -->
+    <section aria-labelledby="sec-conexiones">
+      <h2 id="sec-conexiones">Cómo se conectan las piezas (toca un escenario)</h2>
+      <p class="muted" style="margin-bottom:12px;">Cada herramienta tiene una sola responsabilidad para evitar duplicidades. Pulsa un caso para ver el recorrido:</p>
+
+      <div class="escenarios" role="group" aria-label="Escenarios del ecosistema">
+        <button type="button" class="esc-btn" data-case="idea" aria-pressed="true">💡 Entra una idea nueva</button>
+        <button type="button" class="esc-btn" data-case="denso" aria-pressed="false">🔨 Proyecto grande atascado</button>
+        <button type="button" class="esc-btn" data-case="dia" aria-pressed="false">🌅 Arrancar el día</button>
+        <button type="button" class="esc-btn" data-case="calle" aria-pressed="false">🏥 Cita o gestión en calle</button>
+        <button type="button" class="esc-btn" data-case="mantenimiento" aria-pressed="false">🔄 Cierre y reciclaje mensual</button>
+      </div>
+
+      <div class="nodos" id="nodos-grid">
+        <div class="nodo" data-node="trello"><b>📋 Trello (Daily + Lab)</b><small>Mesa operativa con topes (3/5/1) e incubadora aparte.</small></div>
+        <div class="nodo" data-node="python"><b>🤖 Script Python + Gemini</b><small>Investiga en web, estima costes reales y ordena por semáforo.</small></div>
+        <div class="nodo" data-node="calendar"><b>📅 Google Calendar (4 capas)</b><small>Rutina base, citas con Doble Ancla y 3 rutinas por foco.</small></div>
+        <div class="nodo" data-node="drive"><b>📁 Google Drive (5 carpetas)</b><small>Guarda PDFs, facturas e informes; Trello solo enlaza.</small></div>
+        <div class="nodo" data-node="lifeos"><b>🧭 App Life OS</b><small>Cabina diaria, energía, cierre nocturno y cambios confirmables.</small></div>
+        <div class="nodo" data-node="notebook"><b>🧠 NotebookLM</b><small>Manual conectado para consultar dudas del sistema en 5 s.</small></div>
+      </div>
+
+      <div class="ruta-detalle" id="ruta-detalle" aria-live="polite">
+        <strong id="ruta-titulo">💡 Entra una idea nueva → Del pensamiento crudo a veredicto con costes</strong>
+        <span id="ruta-texto">1) Se anota en segundos en <em>Por Investigar</em> (sin bloquear el foco diario). 2) El agente Python + Gemini busca en Google Search costes reales a 14 días y mantenimiento. 3) Publica el informe, añade un checklist en bloques &le; 45 min y ordena la tarjeta arriba o abajo según su semáforo (🟢/🟡/🔴).</span>
+      </div>
+    </section>
+
+    <!-- 4. CÓMO FUNCIONA EL SCRIPT POR DENTRO -->
+    <section aria-labelledby="sec-script">
+      <h2 id="sec-script">Cómo funciona el agente Python + Gemini por dentro</h2>
+      <p class="muted" style="margin-bottom:12px;">El flujo corre en segundo plano (programado en Windows o bajo demanda) con un principio estricto: automatizar el análisis y el orden, nunca el borrado.</p>
+
+      <div class="pasos">
+        <div class="paso">
+          <span class="paso-num">Paso 1</span>
+          <h3>Lee pendientes</h3>
+          <p>Consulta la lista <em>Por Investigar</em> mediante la API REST de Trello e ignora tarjetas ya evaluadas para no gastar cuota.</p>
+        </div>
+        <div class="paso">
+          <span class="paso-num">Paso 2</span>
+          <h3>Google Search en vivo</h3>
+          <p>Llama a Gemini API con búsqueda web activa para comprobar tarifas, APIs vigentes y alternativas reales de mercado.</p>
+        </div>
+        <div class="paso">
+          <span class="paso-num">Paso 3</span>
+          <h3>Poda Taoísta y TDAH</h3>
+          <p>Evalúa fricción operativa, separa inversión de prueba (1–14 días) y recorta la idea a su versión mínima ejecutable.</p>
+        </div>
+        <div class="paso">
+          <span class="paso-num">Paso 4</span>
+          <h3>Informe + Checklist</h3>
+          <p>Publica el veredicto estructurado en los comentarios de Trello e inserta 3 micro-bloques de &le; 45 min listos para marcar.</p>
+        </div>
+        <div class="paso">
+          <span class="paso-num">Paso 5</span>
+          <h3>Semáforo y aviso</h3>
+          <p>Mueve la tarjeta a <em>Investigadas</em>, reordena toda la lista (🟢 arriba → 🟡 → 🔴 abajo) y lanza notificación en Windows.</p>
+        </div>
+      </div>
+
+      <div class="tres-col">
+        <div class="caja">
+          <h3>🛡️ Cortafuegos de seguridad</h3>
+          <p class="muted">El cliente HTTP bloquea cualquier llamada <code>DELETE</code>. La app diaria además exige confirmación «Antes → Después» antes de escribir cambios.</p>
+        </div>
+        <div class="caja">
+          <h3>⚡ Reglas de Butler + Rutinas</h3>
+          <p class="muted">Los moldes de <em>Repeated tasks</em> clonan rutinas individuales el día exacto a <em>Hoy</em>; al marcarlas pasan a <em>Done</em> y se archivan solas los lunes.</p>
+        </div>
+        <div class="caja">
+          <h3>📅 Capas limpias en Calendar</h3>
+          <p class="muted">Al revisar el mes se ocultan las rutinas diarias y solo quedan las citas con patrón «Doble Ancla» (hora + barra de día sin alarmas repetidas).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CAPTURAS DEL TABLERO DE MUESTRA -->
+    <section aria-labelledby="sec-capturas">
+      <h2 id="sec-capturas">Capturas del tablero de demostración (datos 100 % simulados)</h2>
+      <p class="muted" style="margin-bottom:12px;">Para enseñar el sistema completo sin exponer tableros ni documentos personales, repliqué la arquitectura sobre un tablero de muestra. Pulsa cualquier captura para ampliarla:</p>
+
+      <div class="galeria">
+        <figure class="cap">
+          <button type="button" class="zoom-btn" data-src="../capturas/trello-gemini/2026-12-15-trello-conectado-con-gemini-mesa-diaria-1-mesa-diaria-1440.png" data-titulo="1 · Mesa diaria y campos visibles en portada" data-pie="Listas con topes (Inbox, Hoy Máx. 3, Esta Semana Máx. 5, Esperando/Gestiones) mostrando Priority, Effort, Status y 📍 Me quedé en directamente en cada tarjeta.">
+            <img src="../capturas/trello-gemini/2026-12-15-trello-conectado-con-gemini-mesa-diaria-1-mesa-diaria-1440.png" alt="Tablero de demostración mostrando Inbox, Hoy (Máx. 3), Esta Semana (Máx. 5) y Esperando / Gestiones con sus campos personalizados" loading="lazy">
+          </button>
+          <figcaption>
+            <strong>1. Mesa diaria y campos vivos</strong>
+            Topes visibles para evitar saturación y marcapáginas <code>📍 Me quedé en</code> visible sin abrir la tarjeta.
+          </figcaption>
+        </figure>
+
+        <figure class="cap">
+          <button type="button" class="zoom-btn" data-src="../capturas/trello-gemini/2026-12-15-trello-conectado-con-gemini-mesa-diaria-2-laboratorio-semaforo-1440.png" data-titulo="2 · Proyectos, rutinas repetidas y semáforo del laboratorio" data-pie="El proyecto activo único (Máx. 1) con su enlace a Drive, los moldes individuales en Repeated tasks y la cola del agente entre Por Investigar e Investigadas (🟢🟡🔴).">
+            <img src="../capturas/trello-gemini/2026-12-15-trello-conectado-con-gemini-mesa-diaria-2-laboratorio-semaforo-1440.png" alt="Listas Proyectos Activos, Repeated tasks, Lab Por Investigar y Lab Investigadas ordenadas por semáforo" loading="lazy">
+          </button>
+          <figcaption>
+            <strong>2. Proyectos, rutinas y semáforo</strong>
+            Regla de «1 proyecto activo» junto al flujo automático del agente investigador (🟢 → 🟡 → 🔴).
+          </figcaption>
+        </figure>
+
+        <figure class="cap">
+          <button type="button" class="zoom-btn" data-src="../capturas/trello-gemini/2026-12-15-trello-conectado-con-gemini-mesa-diaria-3-informe-gemini-tarjeta-1440.png" data-titulo="3 · Tarjeta evaluada por Gemini con informe y checklist <= 45 min" data-pie="Dentro de cada tarjeta investigada, Python + Gemini deja el checklist de validación en bloques de 45 min y el comentario con veredicto, mercado, costes y Poda Taoísta.">
+            <img src="../capturas/trello-gemini/2026-12-15-trello-conectado-con-gemini-mesa-diaria-3-informe-gemini-tarjeta-1440.png" alt="Interior de una tarjeta verde mostrando el checklist de validación de 45 minutos y el informe automático de Gemini en comentarios" loading="lazy">
+          </button>
+          <figcaption>
+            <strong>3. Informe automático + bloques de 45 min</strong>
+            Resultado generado en segundos con veredicto 🟢, costes estimados a 14 días y plan paso a paso.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 6. CONCLUSIÓN -->
+    <section class="cierre" aria-labelledby="sec-conclusion">
+      <h2 id="sec-conclusion" style="border-bottom-color: var(--negro);">Conclusión</h2>
+      <p>
+        El cambio real no vino de añadir más listas ni etiquetas bonitas, sino de <strong>quitar decisiones repetitivas</strong>: saber qué entra hoy sin pensar, mantener las ideas largas en un laboratorio automático y tener documentado cómo se conecta cada cable para que el sistema aguante incluso cuando tengo semanas caóticas.
+      </p>
+    </section>
+
+    <footer class="pie">
+      <span>Proyecto documentado dentro de <strong>Daniel OS</strong> · Datos de muestra 100 % ficticios</span>
+      <a class="btn" href="../index.html">← Volver al portafolio</a>
+    </footer>
+  </div>
+</main>
+
+<dialog id="visor" closedby="any" aria-labelledby="visor-titulo">
+  <div class="visor-barra">
+    <span id="visor-titulo"></span>
+    <button type="button" class="btn" id="visor-cerrar" aria-label="Cerrar imagen">Cerrar ✕</button>
+  </div>
+  <img id="visor-img" class="visor-img" src="" alt="">
+  <div id="visor-pie" class="visor-pie"></div>
+</dialog>
+
+<script>
+(function () {
+  const CASOS = {
+    idea: {
+      nodes: ['trello', 'python'],
+      titulo: '💡 Entra una idea nueva → Del pensamiento crudo a veredicto con costes',
+      texto: '1) Se anota en segundos en Por Investigar (sin bloquear el foco diario). 2) El agente Python + Gemini busca en Google Search costes reales a 14 días y mantenimiento. 3) Publica el informe, añade un checklist en bloques <= 45 min y ordena la tarjeta arriba o abajo según su semáforo (🟢/🟡/🔴).'
+    },
+    denso: {
+      nodes: ['trello', 'drive', 'lifeos', 'calendar'],
+      titulo: '🔨 Proyecto grande atascado → Baúl único + Drive + máx. 2 pasos en semana',
+      texto: '1) Todos los PDFs y archivos viven en 01_ACTIVOS dentro de Google Drive (un solo enlace en Trello). 2) La IA trocea el proyecto en bloques <= 45 min y actualiza 📍 Me quedé en. 3) Solo bajan 2 micro-pasos a Esta Semana según los huecos reales libres en Google Calendar.'
+    },
+    dia: {
+      nodes: ['lifeos', 'trello', 'calendar'],
+      titulo: '🌅 Arrancar el día → Cabina diaria sin ruido ni sobre-planificación',
+      texto: '1) Butler sube sola a 🔥 Hoy las tarjetas con fecha del día a las 07:30. 2) Life OS lee Hoy (máx. 3) junto a tu nivel de energía y carga del Calendar. 3) Por la noche actualizas 📍 Me quedé en y cierras en 4 minutos.'
+    },
+    calle: {
+      nodes: ['calendar', 'drive', 'trello'],
+      titulo: '🏥 Cita o gestión en calle → Doble Ancla + docs listos en el móvil',
+      texto: '1) Citas médicas van en Eventos y Citas con 2 avisos (24 h y 60 min) y barra espejo Todo el Día para ver el mes limpio. 2) La plantilla incluye dirección, documentos enlazados desde Drive (02_GESTIONES_Y_SALUD) y recados «de camino» agrupados en Esperando/Gestiones.'
+    },
+    mantenimiento: {
+      nodes: ['trello', 'drive', 'calendar', 'notebook'],
+      titulo: '🔄 Cierre y reciclaje mensual → Higiene del sistema sin saturar el tablero',
+      texto: '1) El Último Viernes se archivan tarjetas muertas (>30 días), se ordena Drive a 99_ARCHIVO y se verifican claves/APIs. 2) El 1.er Sábado se hace el cierre financiero con el mes completo. 3) El Último Domingo se cosechan máx. 3 ideas del laboratorio y se sincroniza NotebookLM.'
+    }
+  };
+
+  const btns = Array.from(document.querySelectorAll('.esc-btn'));
+  const nodes = Array.from(document.querySelectorAll('.nodo'));
+  const tituloEl = document.getElementById('ruta-titulo');
+  const textoEl = document.getElementById('ruta-texto');
+
+  function seleccionarCaso(id) {
+    const caso = CASOS[id];
+    if (!caso) return;
+    btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.case === id ? 'true' : 'false'));
+    nodes.forEach(n => {
+      const activo = caso.nodes.includes(n.dataset.node);
+      n.classList.toggle('activo', activo);
+      n.classList.toggle('apagado', !activo);
+    });
+    tituloEl.textContent = caso.titulo;
+    textoEl.textContent = caso.texto;
+  }
+
+  btns.forEach(b => b.addEventListener('click', () => seleccionarCaso(b.dataset.case)));
+  seleccionarCaso('idea');
+
+  const visor = document.getElementById('visor');
+  const visorImg = document.getElementById('visor-img');
+  const visorTitulo = document.getElementById('visor-titulo');
+  const visorPie = document.getElementById('visor-pie');
+
+  document.querySelectorAll('.zoom-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const img = btn.querySelector('img');
+      visorImg.src = btn.dataset.src;
+      visorImg.alt = img ? img.alt : btn.dataset.titulo;
+      visorTitulo.textContent = btn.dataset.titulo;
+      visorPie.textContent = btn.dataset.pie;
+      visor.showModal();
+    });
+  });
+
+  document.getElementById('visor-cerrar').addEventListener('click', () => visor.close());
+})();
+</script>
+</body>
+</html>
