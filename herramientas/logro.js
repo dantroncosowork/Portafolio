@@ -60,24 +60,79 @@ function argumentos(lista) {
   return r;
 }
 
-async function capturarURL(destino, url, base) {
+function iniciarServidorRaiz() {
+  const TIPOS = { '.html': 'text/html; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.css': 'text/css', '.js': 'text/javascript' };
+  return new Promise(resolve => {
+    const srv = http.createServer((req, res) => {
+      const ruta = decodeURIComponent(req.url.split('?')[0]);
+      const fichero = path.join(RAIZ, ruta === '/' ? 'index.html' : ruta);
+      if (!fichero.startsWith(RAIZ + path.sep) || !fs.existsSync(fichero) || fs.statSync(fichero).isDirectory()) {
+        res.writeHead(404); res.end('No está'); return;
+      }
+      res.writeHead(200, { 'Content-Type': TIPOS[path.extname(fichero).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
+      fs.createReadStream(fichero).pipe(res);
+    });
+    srv.listen(0, '127.0.0.1', () => resolve(srv));
+  });
+}
+
+function capturarPantallaDerecha(rutaArchivo) {
+  const ps = [
+    'Add-Type -AssemblyName System.Windows.Forms,System.Drawing;',
+    '$b = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea;',
+    '$w = [Math]::Min(420, $b.Width); $h = [Math]::Min(680, $b.Height);',
+    '$x = $b.Right - $w; $y = $b.Top + 40;',
+    '$bmp = New-Object System.Drawing.Bitmap($w, $h);',
+    '$g = [System.Drawing.Graphics]::FromImage($bmp);',
+    '$g.CopyFromScreen($x, $y, 0, 0, $bmp.Size);',
+    '$bmp.Save(' + JSON.stringify(rutaArchivo) + ', [System.Drawing.Imaging.ImageFormat]::Png);',
+    '$g.Dispose(); $bmp.Dispose();'
+  ].join(' ');
+  execFileSync('powershell', ['-NoProfile', '-Command', ps]);
+}
+
+async function capturarURL(destino, url, base, opciones = {}) {
   let playwright;
   try { playwright = require('playwright'); }
   catch (e) { salir('Falta Playwright. Una vez: cd herramientas && npm install'); }
-  const dir = /^https?:\/\//.test(url) ? url : pathToFileURL(path.resolve(url)).href;
+  let servidorTemp = null;
+  let dir = url;
+  if (opciones.servidorLocal || (url && path.resolve(url) === path.join(RAIZ, 'index.html'))) {
+    servidorTemp = await iniciarServidorRaiz();
+    dir = 'http://127.0.0.1:' + servidorTemp.address().port + '/';
+  } else if (!/^https?:\/\//.test(url)) {
+    dir = pathToFileURL(path.resolve(url)).href;
+  }
+  const anchos = Array.isArray(opciones.anchos) && opciones.anchos.length ? opciones.anchos : ANCHOS;
   const navegador = await playwright.chromium.launch();
   const hechas = [];
   try {
-    for (const { ancho, alto } of ANCHOS) {
-      const pagina = await navegador.newPage({ viewport: { width: ancho, height: alto }, deviceScaleFactor: 1 });
-      await pagina.goto(dir, { waitUntil: 'networkidle', timeout: 30000 }).catch(() => pagina.waitForTimeout(2000));
+    for (const { ancho, alto, sufijo } of anchos) {
+      const pagina = await navegador.newPage({ viewport: { width: ancho, height: alto }, deviceScaleFactor: 2 });
+      let cargada = true;
+      await pagina.goto(dir, { waitUntil: 'networkidle', timeout: 15000 }).catch(() => { cargada = false; });
+      const nombre = base + '-' + (sufijo || ancho) + '.png';
+      const rutaSalida = path.join(destino, nombre);
+      if (!cargada && opciones.respaldoPantalla) {
+        capturarPantallaDerecha(rutaSalida);
+        hechas.push(nombre);
+        await pagina.close();
+        continue;
+      }
+      if (opciones.colapsarProyectos) {
+        await pagina.evaluate(() => {
+          document.querySelectorAll('.project-card.open .project-header, .proj-group.open .proj-header').forEach(el => el.click());
+        }).catch(() => {});
+      }
       await pagina.waitForTimeout(800);
-      const nombre = base + '-' + ancho + '.png';
-      await pagina.screenshot({ path: path.join(destino, nombre) });
+      await pagina.screenshot({ path: rutaSalida });
       hechas.push(nombre);
       await pagina.close();
     }
-  } finally { await navegador.close(); }
+  } finally {
+    await navegador.close();
+    if (servidorTemp) servidorTemp.close();
+  }
   return hechas;
 }
 
@@ -121,8 +176,9 @@ async function apuntar(a) {
     fs.mkdirSync(destino, { recursive: true });
     if (desde) nombres = copiarCarpeta(destino, desde, base);
     else if (desdeFijo) nombres = copiarCarpeta(destino, desdeFijo, base);
-    else if (url) nombres = await capturarURL(destino, url, base);
-    else if (fuente.url && !fuente.nunca) nombres = await capturarURL(destino, fuente.url, base);
+    else if (url) nombres = await capturarURL(destino, url, base, fuente);
+    else if (fuente.servidorLocal && !fuente.nunca) nombres = await capturarURL(destino, '', base, fuente);
+    else if (fuente.url && !fuente.nunca) nombres = await capturarURL(destino, fuente.url, base, fuente);
     else if (fuente.desde) salir('«' + id + '» copia sus capturas de ' + fuente.desde + ': pásala con --desde y el hueco relleno.');
     else console.log('· «' + id + '» no tiene de dónde capturar: entra sin imagen.');
   }
@@ -173,7 +229,7 @@ function listar() {
   const fuentes = fs.existsSync(path.join(__dirname, 'capturar.json')) ? leerJSON('herramientas/capturar.json') : {};
   for (const p of proyectos) {
     const f = fuentes[p.id] || {};
-    const de = f.nunca ? 'nunca por url (datos reales)' : f.url ? 'url ' + f.url : f.desde ? 'copia de ' + f.desde : 'sin captura';
+    const de = f.nunca ? 'nunca por url (datos reales)' : f.servidorLocal ? 'servidor local (auto HTTP)' : f.url ? 'url ' + f.url : f.desde ? 'copia de ' + f.desde : 'sin captura';
     console.log(p.id.padEnd(18) + p.nombre.padEnd(22) + de);
   }
 }

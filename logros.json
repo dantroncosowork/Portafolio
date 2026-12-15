@@ -1,5 +1,19 @@
 [
   {
+    "id": "2026-12-15-ejecutor-unificado-de-empleo-networking",
+    "fecha": "2026-12-15",
+    "proyecto": "buscador-empleo",
+    "titulo": "Ejecutor unificado de empleo, networking y dashboard automático",
+    "texto": "Un único proceso local combina alertas de correo, portales remotos y un radar de eventos de networking en España, criba las ofertas con IA y genera automáticamente el informe semanal, cartas pregeneradas y el dashboard interactivo.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Antigravity",
+      "Gemini"
+    ],
+    "capturas": []
+  },
+  {
     "id": "2026-12-15-life-os-te-lleva-el-dia-tu-lista-hoy-de",
     "fecha": "2026-12-15",
     "proyecto": "life-os",
@@ -321,6 +335,23 @@
     ]
   },
   {
+    "id": "2026-11-24-extension-de-chrome-para-deep-links",
+    "fecha": "2026-11-24",
+    "proyecto": "app-de-estudios",
+    "titulo": "Extensión de Chrome para deep links, notas y grupos de pestañas",
+    "texto": "Arranca el proyecto como extensión de Chrome (Manifest V3) con panel lateral compacto: detecta el minuto exacto en YouTube y Coursera, guarda citas de Gemini, Claude o cualquier web y permite recortar áreas de pantalla volviendo luego al mismo punto. En la biblioteca las capturas se agrupan por proyecto, se mueven arrastrando y se lanzan en un clic como Chrome Tab Groups con Modo Foco e importación de grupos abiertos. Construida con Antigravity y lista para exportar en JSON hacia Life OS.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Antigravity"
+    ],
+    "capturas": [
+      "capturas/app-de-estudios/2026-11-24-extension-de-chrome-para-deep-links-1-panel-dual-1440.png",
+      "capturas/app-de-estudios/2026-11-24-extension-de-chrome-para-deep-links-2-capturar-390.png",
+      "capturas/app-de-estudios/2026-11-24-extension-de-chrome-para-deep-links-3-biblioteca-390.png"
+    ]
+  },
+  {
     "id": "2026-11-24-life-os-estrena-el-diseno-morado-con",
     "fecha": "2026-11-24",
     "proyecto": "life-os",
@@ -408,6 +439,69 @@
     ]
   },
   {
+    "id": "2026-11-16-ventana-del-clima-con-ciclo-dia-y-noche",
+    "fecha": "2026-11-16",
+    "proyecto": "tamagotchi",
+    "titulo": "Ventana del clima con ciclo día y noche y atmósfera interactiva",
+    "texto": "Pipi ahora tiene una ventana panorámica que sincroniza la luz de la habitación con el reloj real y recrea lluvia o nieve en un micro-canvas. Añade sonidos hápticos en Web Audio al tocar el cristal y una acción de contemplación afectiva con diálogos acogedores.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Antigravity"
+    ],
+    "capturas": [
+      "capturas/tamagotchi/2026-11-16-ventana-del-clima-con-ciclo-dia-y-noche-1-modal-ventana-1440.png",
+      "capturas/tamagotchi/2026-11-16-ventana-del-clima-con-ciclo-dia-y-noche-2-modal-ventana-390.png"
+    ]
+  },
+  {
+    "id": "2026-11-16-el-probador-magico-de-pipi-live-fitting",
+    "fecha": "2026-11-16",
+    "proyecto": "tamagotchi",
+    "titulo": "El Probador Mágico de Pipi: Live Fitting Preview y Espejo de Estilo",
+    "texto": "Probador interactivo en el armario que permite probar atuendos y accesorios en vivo antes de equiparlos, con sonido Web Audio y cálculo de estilo en tiempo real.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Antigravity"
+    ],
+    "capturas": [
+      "capturas/tamagotchi/2026-11-16-el-probador-magico-de-pipi-live-fitting-1-probador-1440.png",
+      "capturas/tamagotchi/2026-11-16-el-probador-magico-de-pipi-live-fitting-2-probador-390.png"
+    ]
+  },
+  {
+    "id": "2026-11-15-filtro-de-fiabilidad-de-empresas-y",
+    "fecha": "2026-11-15",
+    "proyecto": "buscador-empleo",
+    "titulo": "Filtro de fiabilidad de empresas y detección de ofertas trampa",
+    "texto": "El clasificador analiza cada oferta y distingue entre empleo corporativo real, consultoras y plataformas de microtareas o entrenamiento de IA sin contrato fijo. El dashboard semanal agrupa las vacantes según su nivel de fiabilidad para descartar ofertas engañosas de un vistazo.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Antigravity",
+      "Gemini"
+    ],
+    "capturas": []
+  },
+  {
+    "id": "2026-11-15-reserva-de-llamadas-en-agenda-y-capturas",
+    "fecha": "2026-11-15",
+    "proyecto": "portafolio",
+    "titulo": "Reserva de llamadas en agenda y capturas automáticas con /radar",
+    "texto": "El calendario del portafolio conecta con Google Calendar para reservar una llamada sin salir de la página y adapta el diseño en pantallas bajas. Además, radar.js y logro.js ahora leen el estado del bucle autónomo de desarrollo y recogen directamente las capturas específicas de cada nueva función.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code",
+      "Antigravity"
+    ],
+    "capturas": [
+      "capturas/portafolio/2026-11-15-reserva-de-llamadas-en-agenda-y-capturas-1440.png",
+      "capturas/portafolio/2026-11-15-reserva-de-llamadas-en-agenda-y-capturas-390.png"
+    ]
+  },
+  {
     "id": "2026-11-15-pipi-detective-pistas-secretas-baile",
     "fecha": "2026-11-15",
     "proyecto": "tamagotchi",
@@ -430,14 +524,17 @@
     "id": "2026-11-15-auto-deteccion-de-nuevos-modelos-de",
     "fecha": "2026-11-15",
     "proyecto": "agent-monitor",
-    "titulo": "Auto-detección de nuevos modelos de Google y cuotas dinámicas",
-    "texto": "El monitor detecta solo en segundo plano los modelos nuevos que va sacando Google (como Gemini Hydrogen), les asigna cuota y los añade a quota_config.json sin tocar código. La barra de combustible ahora es completamente dinámica y pinta cada modelo con su icono, porcentaje y tiempo de recuperación en tiempo real.",
+    "titulo": "Auto-detección de modelos nuevos y botones /radar, /logro y /compact",
+    "texto": "El monitor detecta solo en segundo plano los modelos nuevos que saca Google (como Gemini Hydrogen), les asigna cuota y los pinta en la barra de combustible dinámica. Además incorpora botones directos en cada chat para lanzar /logro, /radar y /compact sin copiar ni pegar, junto con un indicador interactivo de estado antes de publicar el portafolio.",
     "hito": true,
     "etapa": "Nueva función",
     "ia": [
       "Antigravity"
     ],
-    "capturas": []
+    "capturas": [
+      "capturas/agent-monitor/2026-11-15-auto-deteccion-de-nuevos-modelos-de-1440.png"
+    ],
+    "revisadoPorDaniel": true
   },
   {
     "id": "2026-11-14-retest-indicator-una-alerta-vigila-hasta",

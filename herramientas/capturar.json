@@ -21,7 +21,17 @@
     "nunca": true
   },
   "agent-monitor": {
-    "nunca": true
+    "url": "http://127.0.0.1:8765",
+    "anchos": [
+      { "ancho": 400, "alto": 600, "sufijo": "1440" }
+    ],
+    "colapsarProyectos": true,
+    "respaldoPantalla": true
+  },
+  "portafolio": {
+    "servidorLocal": true
+  },
+  "app-de-estudios": { "url": "https://dantroncosowork.github.io/App-de-estudios/"
   },
   "organizador-proyectos": {
     "url": "https://dantroncosowork.github.io/Organizador-de-proyectos-con-IA/"

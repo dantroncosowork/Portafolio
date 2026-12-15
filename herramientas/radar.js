@@ -13,7 +13,7 @@ const PROYECTOS_FILE = path.join(RAIZ_PORTAFOLIO, 'proyectos.json');
 const CAPTURAR_FILE = path.join(__dirname, 'capturar.json');
 const BANDEJA_DIR = 'C:/Users/dantr/Desktop/portfolio Apps';
 
-// Mapeo de rutas conocidas de proyectos
+// Mapeo de rutas conocidas de proyectos (puede ser string o array de directorios)
 const RUTAS_CONOCIDAS = {
   'finance-os': 'C:/Users/dantr/Finance-OS',
   'trading-os': 'C:/Users/dantr/Trading-OS',
@@ -22,42 +22,59 @@ const RUTAS_CONOCIDAS = {
   'teleoperador': 'C:/Users/dantr/Teleoperador-practica',
   'buscador-empleo': 'C:/Users/dantr/Buscador de empleo',
   'trello-gemini': 'C:/Users/dantr/.gemini/antigravity/scratch/trello-idea-researcher',
-  'agent-monitor': 'C:/Users/dantr/.gemini/config/plugins/agent-monitor',
+  'agent-monitor': [
+    'C:/Users/dantr/Agent-Monitor',
+    'C:/Users/dantr/.gemini/config/sidecars/agent-monitor',
+    'C:/Users/dantr/.gemini/config/plugins/agent-monitor'
+  ],
   'portafolio': RAIZ_PORTAFOLIO
+};
+
+// Archivos o carpetas de estado/datos generados que NO cuentan como cambio de código del proyecto
+const IGNORAR_POR_PROYECTO = {
+  'portafolio': new Set(['capturas', 'logros.json']),
+  'agent-monitor': new Set(['quota_state.json', 'alert_state.json', 'index.html', 'test_insert.py'])
 };
 
 const SCRATCH_DIR = 'C:/Users/dantr/.gemini/antigravity/scratch';
 
-function obtenerModificadosRecientes(dir, horas = 24, maxArchivos = 5) {
-  if (!fs.existsSync(dir)) return [];
+function obtenerModificadosRecientes(dirs, horas = 24, maxArchivos = 5, ignorarExtra = new Set()) {
+  const listaDirs = Array.isArray(dirs) ? dirs : [dirs];
   const ahora = Date.now();
   const limite = ahora - (horas * 60 * 60 * 1000);
-  const ignorar = new Set(['node_modules', '.git', '__pycache__', '.venv', 'dist', '.next']);
+  const ignorar = new Set(['node_modules', '.git', '__pycache__', '.venv', 'dist', '.next', '.claude', ...ignorarExtra]);
   const resultados = [];
+  const vistos = new Set();
 
-  function recorrer(actual, nivel = 0) {
-    if (nivel > 4 || resultados.length >= 20) return;
-    try {
-      const items = fs.readdirSync(actual, { withFileTypes: true });
-      for (const item of items) {
-        if (ignorar.has(item.name)) continue;
-        const rutaCompleta = path.join(actual, item.name);
-        if (item.isDirectory()) {
-          recorrer(rutaCompleta, nivel + 1);
-        } else if (item.isFile()) {
-          const stats = fs.statSync(rutaCompleta);
-          if (stats.mtimeMs >= limite) {
-            resultados.push({
-              archivo: path.relative(dir, rutaCompleta),
-              mtime: stats.mtime
-            });
+  for (const dir of listaDirs) {
+    if (!fs.existsSync(dir)) continue;
+    function recorrer(actual, nivel = 0) {
+      if (nivel > 4 || resultados.length >= 30) return;
+      try {
+        const items = fs.readdirSync(actual, { withFileTypes: true });
+        for (const item of items) {
+          if (ignorar.has(item.name)) continue;
+          const rutaCompleta = path.join(actual, item.name);
+          if (item.isDirectory()) {
+            recorrer(rutaCompleta, nivel + 1);
+          } else if (item.isFile()) {
+            const stats = fs.statSync(rutaCompleta);
+            if (stats.mtimeMs >= limite) {
+              const rel = path.relative(dir, rutaCompleta);
+              if (!vistos.has(rel)) {
+                vistos.add(rel);
+                resultados.push({
+                  archivo: rel,
+                  mtime: stats.mtime
+                });
+              }
+            }
           }
         }
-      }
-    } catch (e) {}
+      } catch (e) {}
+    }
+    recorrer(dir);
   }
-
-  recorrer(dir);
   resultados.sort((a, b) => b.mtime - a.mtime);
   return resultados.slice(0, maxArchivos);
 }
@@ -99,18 +116,20 @@ function main() {
 
   // 1. Escanear proyectos conocidos
   for (const [id, dir] of Object.entries(RUTAS_CONOCIDAS)) {
-    const modificados = obtenerModificadosRecientes(dir, horas);
+    const ignorarExtra = IGNORAR_POR_PROYECTO[id] || new Set();
+    const modificados = obtenerModificadosRecientes(dir, horas, 5, ignorarExtra);
     if (modificados.length > 0) {
+      const dirPrincipal = Array.isArray(dir) ? dir[0] : dir;
       const p = mapaProyectos.get(id) || { id, nombre: id, tipo: 'app' };
       const entrada = {
         id,
         nombre: p.nombre,
         tipo: p.tipo,
-        directorio: dir,
+        directorio: dirPrincipal,
         archivos: modificados.map(m => m.archivo),
         ultimaModificacion: modificados[0].mtime
       };
-      const estadoPath = path.join(dir, 'auto_dev', 'estado.json');
+      const estadoPath = path.join(dirPrincipal, 'auto_dev', 'estado.json');
       if (fs.existsSync(estadoPath)) {
         try {
           const est = JSON.parse(fs.readFileSync(estadoPath, 'utf8'));
@@ -122,7 +141,7 @@ function main() {
           };
         } catch (e) {}
       }
-      const ultimoLogroDir = path.join(dir, 'auto_dev', 'capturas', 'ultimo_logro');
+      const ultimoLogroDir = path.join(dirPrincipal, 'auto_dev', 'capturas', 'ultimo_logro');
       if (fs.existsSync(ultimoLogroDir)) {
         try {
           const imgs = fs.readdirSync(ultimoLogroDir).filter(f => /\.png$/i.test(f)).sort();
