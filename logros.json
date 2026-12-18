@@ -1,5 +1,23 @@
 [
   {
+    "id": "2026-12-18-el-calendario-entero-sin-salir-de-life",
+    "fecha": "2026-12-18",
+    "proyecto": "life-os",
+    "titulo": "El calendario, entero, sin salir de Life OS",
+    "texto": "Borrar, mover con el ratón, repetir y cambiar series de Google Calendar desde la propia app. Cada borrado espera diez segundos antes de salir a Google, así que siempre se puede deshacer, y la IA no puede borrar nada.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-18-el-calendario-entero-sin-salir-de-life-1-mover-con-el-raton-1440.png",
+      "capturas/life-os/2026-12-18-el-calendario-entero-sin-salir-de-life-2-borrado-y-deshacer-1440.png",
+      "capturas/life-os/2026-12-18-el-calendario-entero-sin-salir-de-life-3-uno-que-se-repite-1440.png",
+      "capturas/life-os/2026-12-18-el-calendario-entero-sin-salir-de-life-4-la-serie-entera-1440.png"
+    ]
+  },
+  {
     "id": "2026-12-18-una-sola-lista-lo-que-hay-que-hacer-vive",
     "fecha": "2026-12-18",
     "proyecto": "life-os",
