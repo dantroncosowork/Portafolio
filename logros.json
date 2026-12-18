@@ -1,5 +1,22 @@
 [
   {
+    "id": "2026-12-18-una-sola-lista-lo-que-hay-que-hacer-vive",
+    "fecha": "2026-12-18",
+    "proyecto": "life-os",
+    "titulo": "Una sola lista: lo que hay que hacer vive en Trello",
+    "texto": "Life OS tenía su propia lista de tareas y además leía Trello, y nunca estaba claro dónde iba cada cosa. Ahora la lista es una: lo que quedaba pasa al Inbox de Trello, y con poca energía la app ofrece una sola tarjeta fácil. Una tarea solo sale de la app cuando Trello ha confirmado que la tiene.",
+    "hito": false,
+    "etapa": "",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-18-una-sola-lista-lo-que-hay-que-hacer-vive-2-ordenar-trello-1440.png",
+      "capturas/life-os/2026-12-18-una-sola-lista-lo-que-hay-que-hacer-vive-3-15-min-e-ideas-1440.png",
+      "capturas/life-os/2026-12-18-una-sola-lista-lo-que-hay-que-hacer-vive-4-barra-del-calendario-1440.png"
+    ]
+  },
+  {
     "id": "2026-12-18-trabajar-desde-el-calendario-sin-cambiar",
     "fecha": "2026-12-18",
     "proyecto": "life-os",
