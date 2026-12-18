@@ -1,5 +1,22 @@
 [
   {
+    "id": "2026-12-18-life-os-avisa-si-la-semana-que-viene-no",
+    "fecha": "2026-12-18",
+    "proyecto": "life-os",
+    "titulo": "Life OS avisa si la semana que viene no cabe, y ayuda a arreglarla",
+    "texto": "Un coach mira la semana entera, día por día: citas, rutina y tareas con fecha. Si un día se pasa, propone qué mover y a dónde, y se hace de un toque, con deshacer. Todo con reglas a la vista, sin IA. Y las semanas ligeras bajan el ritmo de verdad: cambian el plan de cada día y el calendario que se ve.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-18-life-os-avisa-si-la-semana-que-viene-no-1-coach.png",
+      "capturas/life-os/2026-12-18-life-os-avisa-si-la-semana-que-viene-no-2-semana-ligera.png",
+      "capturas/life-os/2026-12-18-life-os-avisa-si-la-semana-que-viene-no-3-semana.png"
+    ]
+  },
+  {
     "id": "2026-12-18-el-calendario-entero-sin-salir-de-life",
     "fecha": "2026-12-18",
     "proyecto": "life-os",
