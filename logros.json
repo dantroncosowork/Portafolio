@@ -1,5 +1,22 @@
 [
   {
+    "id": "2026-12-18-life-os-te-deja-un-solo-foco-y-te-cuenta",
+    "fecha": "2026-12-18",
+    "proyecto": "life-os",
+    "titulo": "Life OS te deja un solo foco y te cuenta en horas lo que queda",
+    "texto": "Una sola meta en foco y las demás a tu cuidado: la mañana se hace en tres pasos y la noche pregunta si avanzaste. El calendario enseña tus fechas límite con las horas que quedan y un botón para reservar el hueco. Hecho con Claude Code, con cada pieza rota a propósito para comprobar que su prueba la caza.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-18-life-os-te-deja-un-solo-foco-y-te-cuenta-1-fechas-limite-1440.png",
+      "capturas/life-os/2026-12-18-life-os-te-deja-un-solo-foco-y-te-cuenta-2-tu-foco-1440.png",
+      "capturas/life-os/2026-12-18-life-os-te-deja-un-solo-foco-y-te-cuenta-3-avanzaste-hoy-390.png"
+    ]
+  },
+  {
     "id": "2026-12-15-el-calendario-de-life-os-se-lee-de-un",
     "fecha": "2026-12-15",
     "proyecto": "life-os",
