@@ -1,5 +1,23 @@
 [
   {
+    "id": "2026-12-18-trabajar-desde-el-calendario-sin-cambiar",
+    "fecha": "2026-12-18",
+    "proyecto": "life-os",
+    "titulo": "Trabajar desde el calendario, sin cambiar de pantalla",
+    "texto": "Una franja sobre el calendario dice qué toca y cuánto tiempo libre hay hasta la próxima cita. Desde ahí se empieza un bloque, con una tarea del día o con algo puesto a mano, y se ve el reloj. Al terminar, el bloque queda tachado en su sitio.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-18-trabajar-desde-el-calendario-sin-cambiar-1-trabajar-desde-el-calendario-1440.png",
+      "capturas/life-os/2026-12-18-trabajar-desde-el-calendario-sin-cambiar-2-bloque-a-mano-1440.png",
+      "capturas/life-os/2026-12-18-trabajar-desde-el-calendario-sin-cambiar-3-el-reloj-1440.png",
+      "capturas/life-os/2026-12-18-trabajar-desde-el-calendario-sin-cambiar-4-en-el-movil-375.png"
+    ]
+  },
+  {
     "id": "2026-12-18-life-os-te-deja-un-solo-foco-y-te-cuenta",
     "fecha": "2026-12-18",
     "proyecto": "life-os",
