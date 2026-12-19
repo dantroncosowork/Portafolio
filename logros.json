@@ -1,5 +1,22 @@
 [
   {
+    "id": "2026-12-19-life-os-guarda-tus-reflexiones-y-las",
+    "fecha": "2026-12-19",
+    "proyecto": "life-os",
+    "titulo": "Life OS guarda tus reflexiones, y las deja crecer con los días",
+    "texto": "Cada reflexión es un hilo: lo que escribiste el primer día se queda como estaba, y debajo vas añadiendo lo que piensas semanas después. Una vez por semana te devuelve una que dejaste abierta. Las que tenías en Trello se traen enteras, solo leyendo, y al acabar te dice cuántas han quedado guardadas de verdad. La IA no las ve.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-19-life-os-guarda-tus-reflexiones-y-las-1-hilo.png",
+      "capturas/life-os/2026-12-19-life-os-guarda-tus-reflexiones-y-las-2-lista.png",
+      "capturas/life-os/2026-12-19-life-os-guarda-tus-reflexiones-y-las-3-traer.png"
+    ]
+  },
+  {
     "id": "2026-12-18-life-os-avisa-si-la-semana-que-viene-no",
     "fecha": "2026-12-18",
     "proyecto": "life-os",
