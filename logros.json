@@ -1,5 +1,23 @@
 [
   {
+    "id": "2026-12-28-life-os-te-dice-cuanto-te-ahorras-de",
+    "fecha": "2026-12-28",
+    "proyecto": "life-os",
+    "titulo": "Life OS te dice cuánto te ahorras de verdad en la compra",
+    "texto": "Arriba de Compras, lo que pagaste y lo que te ahorraste en el mes y el año, con el cheque del súper aparte para no contarlo dos veces, y el día de la oferta grande con su fecha real. Lee la factura y la investigación de ofertas que prepara Claude, y las enseña en un recuadro con lo que ya terminó tachado.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-28-life-os-te-dice-cuanto-te-ahorras-de-1-ahorro-1440.png",
+      "capturas/life-os/2026-12-28-life-os-te-dice-cuanto-te-ahorras-de-2-ofertas-1440.png",
+      "capturas/life-os/2026-12-28-life-os-te-dice-cuanto-te-ahorras-de-3-compra-vieja-1440.png",
+      "capturas/life-os/2026-12-28-life-os-te-dice-cuanto-te-ahorras-de-4-ahorro-375.png"
+    ]
+  },
+  {
     "id": "2026-12-28-decisiones-contadas-en-frases-y-lo-que",
     "fecha": "2026-12-28",
     "proyecto": "life-os",
