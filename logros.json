@@ -1,5 +1,25 @@
 [
   {
+    "id": "2026-12-28-decisiones-una-pregunta-cada-vez-y-lo",
+    "fecha": "2026-12-28",
+    "proyecto": "life-os",
+    "titulo": "Decisiones: una pregunta cada vez, y lo que decides vuelve solo",
+    "texto": "Pensar una decisión ya no es una tabla de números: es un hilo de preguntas que se contestan con palabras, y al final dice qué camino encaja mejor con lo que te importa, sin decidir por ti. Lo que decides lleva su coste y una fecha de revisión, y lo que dejas reposar vuelve solo al abrir la app. Hecho con Claude Code, a partir de una maqueta que se corrigió dos veces.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-28-decisiones-una-pregunta-cada-vez-y-lo-1-banda-manana.png",
+      "capturas/life-os/2026-12-28-decisiones-una-pregunta-cada-vez-y-lo-2-lo-que-sale.png",
+      "capturas/life-os/2026-12-28-decisiones-una-pregunta-cada-vez-y-lo-3-ya-decidido-reposando.png",
+      "capturas/life-os/2026-12-28-decisiones-una-pregunta-cada-vez-y-lo-4-revisar-reposa.png",
+      "capturas/life-os/2026-12-28-decisiones-una-pregunta-cada-vez-y-lo-5-que-te-importa-oscuro.png",
+      "capturas/life-os/2026-12-28-decisiones-una-pregunta-cada-vez-y-lo-6-noche-movil.png"
+    ]
+  },
+  {
     "id": "2026-12-28-desatascar-parte-un-proyecto-grande-en",
     "fecha": "2026-12-28",
     "proyecto": "life-os",
