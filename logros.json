@@ -1,5 +1,23 @@
 [
   {
+    "id": "2026-12-28-decisiones-contadas-en-frases-y-lo-que",
+    "fecha": "2026-12-28",
+    "proyecto": "life-os",
+    "titulo": "Decisiones contadas en frases, y lo que ya diste por tu visión",
+    "texto": "Cada decisión se lee en una frase: qué elegiste y qué ganas y das frente a cada otro camino, con su historia en una línea de puntos. La pantalla pone cada una en un solo sitio (te espera, en marcha, reposando, a medias o archivo), y la visión a largo plazo enseña lo que ya decidiste por ella. Diseñado sobre una maqueta elegida entre cuatro y probado con datos inventados.",
+    "hito": false,
+    "etapa": "",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-28-decisiones-contadas-en-frases-y-lo-que-1-te-espera-con-su-historia.png",
+      "capturas/life-os/2026-12-28-decisiones-contadas-en-frases-y-lo-que-2-en-frase.png",
+      "capturas/life-os/2026-12-28-decisiones-contadas-en-frases-y-lo-que-3-por-tu-montana.png",
+      "capturas/life-os/2026-12-28-decisiones-contadas-en-frases-y-lo-que-4-archivo-oscuro.png"
+    ]
+  },
+  {
     "id": "2026-12-28-decisiones-una-pregunta-cada-vez-y-lo",
     "fecha": "2026-12-28",
     "proyecto": "life-os",
