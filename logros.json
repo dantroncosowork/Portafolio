@@ -1,5 +1,22 @@
 [
   {
+    "id": "2026-12-28-desatascar-parte-un-proyecto-grande-en",
+    "fecha": "2026-12-28",
+    "proyecto": "life-os",
+    "titulo": "Desatascar parte un proyecto grande en fases y te lo agenda",
+    "texto": "Una tarjeta de Trello demasiado grande sale partida en fases de bloques de 45 minutos, con un primer paso de diez minutos y lo que tendrás hecho en una semana. Las dos primeras tareas pasan a tu lista de la semana con un hueco libre de tu calendario, y nada se escribe en Trello hasta que lo apruebas.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-28-desatascar-parte-un-proyecto-grande-en-34-1440-claro-ficha.png",
+      "capturas/life-os/2026-12-28-desatascar-parte-un-proyecto-grande-en-34-375-oscuro-ficha.png",
+      "capturas/life-os/2026-12-28-desatascar-parte-un-proyecto-grande-en-34-tarjeta-troceada.png"
+    ]
+  },
+  {
     "id": "2026-12-28-life-os-repasa-contigo-el-mes-y-el-ano-y",
     "fecha": "2026-12-28",
     "proyecto": "life-os",
