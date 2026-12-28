@@ -1,5 +1,23 @@
 [
   {
+    "id": "2026-12-28-life-os-repasa-contigo-el-mes-y-el-ano-y",
+    "fecha": "2026-12-28",
+    "proyecto": "life-os",
+    "titulo": "Life OS repasa contigo el mes y el año, y la IA lo ordena",
+    "texto": "Un recuento guiado del mes y otro del año, pregunta a pregunta y con dictado: qué querías, qué se logró y qué se puso en medio. Gemini lo ordena en una sola llamada sin cambiar tus respuestas, y «Tu año, con lupa» junta tus doce meses, tus áreas y tus logros. La semana se reordenó con lo que vio la IA primero.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-28-life-os-repasa-contigo-el-mes-y-el-ano-y-31b-1-pregunta.png",
+      "capturas/life-os/2026-12-28-life-os-repasa-contigo-el-mes-y-el-ano-y-31b-2-reflexion.png",
+      "capturas/life-os/2026-12-28-life-os-repasa-contigo-el-mes-y-el-ano-y-31b-3-anio.png",
+      "capturas/life-os/2026-12-28-life-os-repasa-contigo-el-mes-y-el-ano-y-31b-4-semana.png"
+    ]
+  },
+  {
     "id": "2026-12-19-life-os-guarda-tus-reflexiones-y-las",
     "fecha": "2026-12-19",
     "proyecto": "life-os",
