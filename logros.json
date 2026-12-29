@@ -1,5 +1,22 @@
 [
   {
+    "id": "2026-12-29-life-os-deja-pensar-en-voz-alta-con-una",
+    "fecha": "2026-12-29",
+    "proyecto": "life-os",
+    "titulo": "Life OS deja pensar en voz alta con una IA y guarda lo que se repite",
+    "texto": "Desde Reflexiones, una conversación dictada o escrita con Gemini que pregunta de una en una para separar cansancio, agobio y lo que pide salir. Al final dice qué parece que pasa, propone un paso pequeño y señala lo que se repite con reflexiones anteriores; solo se guarda lo que la persona confirma, y la pantalla enseña exactamente lo que se manda.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-29-life-os-deja-pensar-en-voz-alta-con-una-1-lista.png",
+      "capturas/life-os/2026-12-29-life-os-deja-pensar-en-voz-alta-con-una-2-conversacion.png",
+      "capturas/life-os/2026-12-29-life-os-deja-pensar-en-voz-alta-con-una-3-que-sale.png"
+    ]
+  },
+  {
     "id": "2026-12-29-life-os-deja-tachar-como-hecho-un-evento",
     "fecha": "2026-12-29",
     "proyecto": "life-os",
