@@ -1,5 +1,22 @@
 [
   {
+    "id": "2026-12-29-life-os-cuenta-las-horas-de-tu",
+    "fecha": "2026-12-29",
+    "proyecto": "life-os",
+    "titulo": "Life OS cuenta las horas de tu calendario por área de tu vida",
+    "texto": "Cada evento de Google Calendar y cada bloque de trabajo cuentan en el área de su etiqueta, y una tabla corta decide a qué área va cada una. Las horas salen en la barra del calendario y junto a lo que te propones en cada área, con lo que no tiene área siempre a la vista. Hecho con Claude Code, con pruebas que simulan el calendario sin conectarse a nada.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-29-life-os-cuenta-las-horas-de-tu-1-calendario-tu-tiempo.png",
+      "capturas/life-os/2026-12-29-life-os-cuenta-las-horas-de-tu-2-areas-tu-calendario.png",
+      "capturas/life-os/2026-12-29-life-os-cuenta-las-horas-de-tu-3-areas-movil.png"
+    ]
+  },
+  {
     "id": "2026-12-29-life-os-deja-pensar-en-voz-alta-con-una",
     "fecha": "2026-12-29",
     "proyecto": "life-os",
