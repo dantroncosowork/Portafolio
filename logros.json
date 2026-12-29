@@ -1,5 +1,18 @@
 [
   {
+    "id": "2026-12-30-life-os-comprueba-antes-de-cada-commit",
+    "fecha": "2026-12-30",
+    "proyecto": "life-os",
+    "titulo": "Life OS comprueba antes de cada commit que no se cuele ningún dato personal",
+    "texto": "Una guardia revisa cada cambio antes de guardarlo y otra vez en GitHub: para por el nombre del fichero, por la forma de una copia de la app o por textos del usuario, que reconoce por huellas cifradas sin llegar a guardarlos. El botón de productos de ejemplo pasó a cargar una lista inventada.",
+    "hito": false,
+    "etapa": "",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": []
+  },
+  {
     "id": "2026-12-29-life-os-cuenta-las-horas-de-tu",
     "fecha": "2026-12-29",
     "proyecto": "life-os",
