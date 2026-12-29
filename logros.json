@@ -1,5 +1,22 @@
 [
   {
+    "id": "2026-12-29-life-os-deja-tachar-como-hecho-un-evento",
+    "fecha": "2026-12-29",
+    "proyecto": "life-os",
+    "titulo": "Life OS deja tachar como hecho un evento de tu calendario",
+    "texto": "En el calendario de Life OS, la ventana de cada evento tiene ahora «✓ Hecho»: el bloque queda tachado, con su mismo color, en las vistas de día, semana, mes y agenda. No escribe nada en Google Calendar: se guarda en tu día dentro de Life OS y viaja cifrado a tus otros aparatos. Hecho con Claude Code, con pruebas automáticas que se comprobaron rompiendo la app a propósito.",
+    "hito": false,
+    "etapa": "",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2026-12-29-life-os-deja-tachar-como-hecho-un-evento-1440-claro-calendario.png",
+      "capturas/life-os/2026-12-29-life-os-deja-tachar-como-hecho-un-evento-1440-claro-ventana.png",
+      "capturas/life-os/2026-12-29-life-os-deja-tachar-como-hecho-un-evento-375-claro-calendario.png"
+    ]
+  },
+  {
     "id": "2026-12-28-life-os-te-dice-cuanto-te-ahorras-de",
     "fecha": "2026-12-28",
     "proyecto": "life-os",
