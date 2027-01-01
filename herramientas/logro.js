@@ -297,6 +297,15 @@ function revisar() {
   }
   for (const c of usadas.keys()) if (!fs.existsSync(path.join(RAIZ, c))) problemas.push(c + ': la web la enseña y no existe');
 
+  // Lo que se sube es el commit, no el disco: cada captura que nombra el logros.json commiteado tiene
+  // que ir en ese mismo commit. Si no, en Vercel da 404 aunque aquí se vea (pasó el 1-ene-2027).
+  try {
+    const git = args => execFileSync('git', ['-C', RAIZ].concat(args), { encoding: 'utf8', maxBuffer: 64 * 1048576 });
+    const enCommit = new Set(git(['ls-tree', '-r', '--name-only', 'HEAD']).split('\n'));
+    for (const l of JSON.parse(git(['show', 'HEAD:logros.json'])))
+      for (const c of l.capturas || []) if (!enCommit.has(c)) problemas.push(c + ': el logros.json del último commit la nombra y no va en el commit (en la web daría 404)');
+  } catch (e) { problemas.push('No se pudo mirar el último commit con git: ' + e.message.split('\n')[0]); }
+
   // Lo que lee la web no lleva rutas del disco ni direcciones que sólo existen en este ordenador.
   for (const f of ['index.html', 'proyectos.json', 'logros.json', 'en.json']) {
     const texto = fs.readFileSync(path.join(RAIZ, f), 'utf8');
