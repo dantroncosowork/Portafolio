@@ -298,7 +298,7 @@ function revisar() {
   for (const c of usadas.keys()) if (!fs.existsSync(path.join(RAIZ, c))) problemas.push(c + ': la web la enseña y no existe');
 
   // Lo que lee la web no lleva rutas del disco ni direcciones que sólo existen en este ordenador.
-  for (const f of ['index.html', 'proyectos.json', 'logros.json']) {
+  for (const f of ['index.html', 'proyectos.json', 'logros.json', 'en.json']) {
     const texto = fs.readFileSync(path.join(RAIZ, f), 'utf8');
     for (const m of texto.match(/[A-Za-z]:[\\/]{1,2}Users[\\/][^"'\s<]*/g) || []) problemas.push(f + ': ruta del disco «' + m + '»');
     for (const m of texto.match(/https?:\/\/(?:localhost|127\.0\.0\.1)[^"'\s<]*/g) || []) problemas.push(f + ': dirección de este ordenador «' + m + '»');

@@ -159,6 +159,11 @@
   .ventana .titulo h2 { margin: 0; font-size: 16px; }
   .ventana .cerrar { width: 28px; height: 28px; border: 2px solid var(--negro); background: var(--papel); font: 700 15px 'Atkinson Hyperlegible', sans-serif; cursor: pointer; display: grid; place-items: center; flex-shrink: 0; }
   .ventana .cuerpo { overflow: auto; padding: 20px; }
+  /* El idioma, en la barra del Léeme junto a cerrar: los dos nombres a la vista, el elegido en negro. */
+  .ventana .idioma { margin-left: auto; display: flex; border: 2px solid var(--negro); flex-shrink: 0; cursor: default; }
+  .ventana .idioma button { height: 24px; padding: 0 10px; border: 0; background: var(--papel); color: var(--negro); font: 700 14px 'Atkinson Hyperlegible', sans-serif; cursor: pointer; }
+  .ventana .idioma button + button { border-left: 2px solid var(--negro); }
+  .ventana .idioma button[aria-pressed="true"] { background: var(--negro); color: var(--papel); cursor: default; }
 
   .leeme { display: grid; grid-template-columns: 96px 1fr; gap: 20px; }
   .leeme img { width: 96px; height: 96px; object-fit: cover; border: 2px solid var(--negro); }
@@ -442,12 +447,90 @@ var pantalla = (function () {
   var capa = 10, abiertas = {}, verTodos = {};
   var d = { perfil: {}, certificaciones: [], proyectos: [], logros: [] };
 
+  // El idioma: el que se eligió (?lang= en la dirección, o el guardado en este navegador) y, si no,
+  // el del navegador: español si lo pide, inglés para todos los demás. Los textos de la página están
+  // aquí; los de los proyectos y avances, en en.json, y lo que no esté traducido sale en español.
+  var IDIOMAS = ['es', 'en'];
+  var idioma = (function () {
+    var q = new URLSearchParams(location.search).get('lang'); if (IDIOMAS.indexOf(q) >= 0) return q;
+    try { var g = localStorage.getItem('idioma'); if (IDIOMAS.indexOf(g) >= 0) return g; } catch (e) { /* sin almacenamiento: manda el navegador */ }
+    return /^es\b/i.test(navigator.language || '') ? 'es' : 'en';
+  })();
+  var en = {};
+  var T = {
+    es: {
+      meses: MESES, locale: 'es-ES', y: ' y ', hechoCon: 'hecho con ',
+      tipo: TIPO, estado: {}, etapa: {},
+      hoy: 'Hoy', ayer: 'Ayer', hace: function (n) { return 'Hace ' + n + ' días'; },
+      semana: 'En lo que trabajo esta semana', ultimoTrabajo: 'Lo último en lo que he trabajado',
+      leerQuien: 'Leer quién soy', documento: 'Documento', queBusco: 'Qué busco', abrirLeeme: 'Abrir el Léeme',
+      certificados: 'Certificados', masReciente: 'El más reciente', abrirCerts: 'Abrir Certificados', proyecto: 'Proyecto',
+      ultimoAvance: 'Último avance', sinAvances: 'Todavía no tiene avances apuntados.', primerAvance: 'Es su primer avance',
+      avances: function (n) { return n + ' avances apuntados'; }, abrirX: function (x) { return 'Abrir ' + x; },
+      hablamos: '¿Hablamos? Elige una hora libre en mi agenda.', reservar: 'Reservar una llamada',
+      centro: 'Centro de avisos', centroReservar: 'Centro de avisos: reservar una llamada',
+      ultimoFecha: 'Último avance: ', pista: function (p, l) { return p + ' proyectos y ' + l + ' avances. Abre uno para ver su historia.'; },
+      leeme: 'Léeme', quienSoy: 'Quién soy', porQue: 'Por qué lo hago', mi: 'Mi ',
+      insignia: 'Insignia de ', verificada: 'Verificada', credencial: 'Ver la credencial oficial',
+      agendaTitulo: 'Agenda de Google Calendar para reservar una llamada', noCarga: '¿No carga? ', abrirla: 'Ábrela en Google Calendar',
+      enVivo: 'Verlo en vivo', codigo: 'El código', vacia: 'Este proyecto todavía no tiene avances apuntados. El primero saldrá aquí.',
+      soloGrandes: 'Ver sólo los pasos grandes', unPequeno: 'Ver también el avance pequeño', pequenos: function (n) { return 'Ver también los ' + n + ' avances pequeños'; },
+      captura: 'Captura', video: 'Vídeo', completa: 'Ver a tamaño completo', de: ' de ', cerrarX: function (x) { return 'Cerrar ' + x; },
+      enEl: ', en el ', portafolioDe: 'Portafolio de ',
+      iconos: 'Proyectos y documentos', tareas: 'Barra de tareas', abiertas: 'Ventanas abiertas', inicio: 'Inicio',
+      visor: 'Captura a tamaño completo', anterior: 'Anterior', siguiente: 'Siguiente', salir: '✕ Cerrar',
+      idioma: 'Idioma', descripcion: 'Proyectos, automatizaciones y flujos de trabajo construidos con IA. Cada proyecto se abre como una app, con su historia paso a paso.',
+      fichero: 'Abierta como fichero, el navegador no deja leer los proyectos. Para verla en este ordenador, sírvela con: node herramientas/logro.js ver',
+      noSeLeyo: function (m) { return 'No se pudieron leer los proyectos (' + m + '). Recarga la página.'; }
+    },
+    en: {
+      meses: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], locale: 'en-GB', y: ' and ', hechoCon: 'built with ',
+      tipo: { app: 'App', juego: 'Game', automatizacion: 'Automation', flujo: 'Workflow' },
+      estado: { 'en desarrollo': 'in development', 'en uso': 'in use', 'en pruebas': 'in testing' },
+      etapa: { 'Nueva función': 'New feature', 'Nuevas funciones': 'New features', 'Rediseño': 'Redesign', 'Primera versión': 'First version', 'Publicado': 'Published', 'Herramientas': 'Tools', 'Plano': 'Blueprint', 'Nueva pestaña': 'New tab' },
+      hoy: 'Today', ayer: 'Yesterday', hace: function (n) { return n + ' days ago'; },
+      semana: 'What I am working on this week', ultimoTrabajo: 'What I worked on most recently',
+      leerQuien: 'Read who I am', documento: 'Document', queBusco: 'What I am looking for', abrirLeeme: 'Open Read me',
+      certificados: 'Certificates', masReciente: 'Most recent', abrirCerts: 'Open Certificates', proyecto: 'Project',
+      ultimoAvance: 'Latest update', sinAvances: 'No updates logged yet.', primerAvance: 'This is its first update',
+      avances: function (n) { return n + ' updates logged'; }, abrirX: function (x) { return 'Open ' + x; },
+      hablamos: 'Shall we talk? Pick a free slot in my calendar.', reservar: 'Book a call',
+      centro: 'Notification centre', centroReservar: 'Notification centre: book a call',
+      ultimoFecha: 'Latest update: ', pista: function (p, l) { return p + ' projects and ' + l + ' updates. Open one to see its story.'; },
+      leeme: 'Read me', quienSoy: 'Who I am', porQue: 'Why I do it', mi: 'My ',
+      insignia: 'Badge for ', verificada: 'Verified', credencial: 'See the official credential',
+      agendaTitulo: 'Google Calendar booking page for a call', noCarga: 'Not loading? ', abrirla: 'Open it in Google Calendar',
+      enVivo: 'See it live', codigo: 'The code', vacia: 'This project has no updates logged yet. The first one will show up here.',
+      soloGrandes: 'Show only the big steps', unPequeno: 'Also show the small update', pequenos: function (n) { return 'Also show the ' + n + ' small updates'; },
+      captura: 'Screenshot', video: 'Video', completa: 'View full size', de: ' of ', cerrarX: function (x) { return 'Close ' + x; },
+      enEl: ', in the ', portafolioDe: 'Portfolio of ',
+      iconos: 'Projects and documents', tareas: 'Taskbar', abiertas: 'Open windows', inicio: 'Start',
+      visor: 'Full-size screenshot', anterior: 'Previous', siguiente: 'Next', salir: '✕ Close',
+      idioma: 'Language', descripcion: 'Projects, automations and workflows built with AI. Each project opens as an app, with its story step by step.',
+      fichero: 'Opened as a file, the browser cannot read the projects. To view it on this computer, serve it with: node herramientas/logro.js ver',
+      noSeLeyo: function (m) { return 'The projects could not be loaded (' + m + '). Reload the page.'; }
+    }
+  };
+  function t(k) { return T[idioma][k]; }
+  // Un campo de un proyecto, avance, certificado o del perfil, en el idioma elegido si está traducido.
+  function tr(grupo, o, campo) {
+    if (idioma !== 'es') {
+      var g = en[grupo] || {}, x = grupo === 'perfil' ? g : g[o.id];
+      if (x && x[campo]) return x[campo];
+    }
+    return o[campo];
+  }
+  function nombreDe(p) { return tr('proyectos', p, 'nombre'); }
+  function estadoDe(p) { return p.estado ? t('estado')[p.estado] || p.estado : ''; }
+  function etapaDe(l) { return l.etapa ? t('etapa')[l.etapa] || l.etapa : ''; }
+  function conIA(ia) { return ia && ia.length ? t('hechoCon') + ia.join(t('y')) : ''; }
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function fecha(iso) { var p = String(iso).split('-'); return p.length === 3 ? (+p[2]) + ' ' + MESES[+p[1] - 1] + ' ' + p[0] : esc(iso); }
+  function fecha(iso) { var p = String(iso).split('-'); return p.length === 3 ? (+p[2]) + ' ' + t('meses')[+p[1] - 1] + ' ' + p[0] : esc(iso); }
   function esVideo(c) { return /\.mp4$/i.test(c); }
   function proyecto(id) { return d.proyectos.filter(function (p) { return p.id === id; })[0]; }
   function logrosDe(id) { return d.logros.filter(function (l) { return l.proyecto === id; }); }
@@ -468,7 +551,7 @@ var pantalla = (function () {
     var p = String(iso).split('-'), hoy = new Date();
     return Math.round((new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) - new Date(+p[0], p[1] - 1, +p[2])) / 864e5);
   }
-  function hace(n) { return n <= 0 ? 'Hoy' : n === 1 ? 'Ayer' : 'Hace ' + n + ' días'; }
+  function hace(n) { return n <= 0 ? t('hoy') : n === 1 ? t('ayer') : t('hace')(n); }
   // Los proyectos en los que ha trabajado esta semana (un avance en los últimos 7 días), del más
   // reciente al más viejo. Si en 7 días no hubo ninguno, los tres últimos, para que nunca salga vacío.
   function recientes() {
@@ -476,17 +559,17 @@ var pantalla = (function () {
     d.logros.forEach(function (l) { if (!ultimo[l.proyecto] && proyecto(l.proyecto)) ultimo[l.proyecto] = l; });
     var lista = Object.keys(ultimo).map(function (id) { return ultimo[id]; });
     var semana = lista.filter(function (l) { return dias(l.fecha) <= 7; });
-    return semana.length ? { titulo: 'En lo que trabajo esta semana', lista: semana.slice(0, 5) } : { titulo: 'Lo último en lo que he trabajado', lista: lista.slice(0, 3) };
+    return semana.length ? { titulo: t('semana'), lista: semana.slice(0, 5) } : { titulo: t('ultimoTrabajo'), lista: lista.slice(0, 3) };
   }
   function pintarMenu() {
     var f = d.perfil, r = recientes();
     menu.innerHTML = '<div class="yo">' + (f.foto ? '<img src="' + esc(f.foto) + '" alt="">' : '<span></span>') +
-      '<div><h2>' + esc(f.nombre) + '</h2><p>' + esc(f.rol) + '</p></div></div>' +
-      '<button class="boton principal mas" type="button" data-abrir="leeme">Leer quién soy</button>' +
+      '<div><h2>' + esc(f.nombre) + '</h2><p>' + esc(tr('perfil', f, 'rol')) + '</p></div></div>' +
+      '<button class="boton principal mas" type="button" data-abrir="leeme">' + t('leerQuien') + '</button>' +
       (r.lista.length ? '<h3>' + r.titulo + '</h3><ul>' + r.lista.map(function (l) {
         var p = proyecto(l.proyecto), img = portada(p.id);
-        return '<li><button type="button" data-abrir="' + esc(p.id) + '">' + (img ? '<img src="' + esc(img) + '" alt="">' : '<span class="letra">' + esc(p.nombre.charAt(0)) + '</span>') +
-          '<span><b>' + esc(p.nombre) + '</b><small>' + hace(dias(l.fecha)) + ': ' + esc(l.titulo) + '</small></span></button></li>';
+        return '<li><button type="button" data-abrir="' + esc(p.id) + '">' + (img ? '<img src="' + esc(img) + '" alt="">' : '<span class="letra">' + esc(nombreDe(p).charAt(0)) + '</span>') +
+          '<span><b>' + esc(nombreDe(p)) + '</b><small>' + hace(dias(l.fecha)) + ': ' + esc(tr('logros', l, 'titulo')) + '</small></span></button></li>';
       }).join('') + '</ul>' : '');
   }
   function menuAbierto(si) {
@@ -499,20 +582,20 @@ var pantalla = (function () {
   // Lo que el centro de avisos dice de un icono: arriba qué es, debajo lo último que pasó en él.
   function vistazo(id) {
     var f = d.perfil;
-    if (id === 'leeme') return { img: f.foto, foto: true, sobre: 'Documento', titulo: f.nombre, texto: f.rol,
-      etiqueta: 'Qué busco', nota: f.busca, abre: 'Abrir el Léeme' };
+    if (id === 'leeme') return { img: f.foto, foto: true, sobre: t('documento'), titulo: f.nombre, texto: tr('perfil', f, 'rol'),
+      etiqueta: t('queBusco'), nota: tr('perfil', f, 'busca'), abre: t('abrirLeeme') };
     if (id === 'certificados') {
       var ks = d.certificaciones.slice().sort(function (a, b) { return a.fecha < b.fecha ? 1 : -1; }), k = ks[0];
-      return k ? { dibujo: DIPLOMA, sobre: 'Documento', titulo: 'Certificados', texto: ks.map(function (x) { return x.nombre; }).join(', ') + '.',
-        etiqueta: 'El más reciente', cuando: fecha(k.fecha), titular: k.nombre, nota: k.emisor, abre: 'Abrir Certificados' } : null;
+      return k ? { dibujo: DIPLOMA, sobre: t('documento'), titulo: t('certificados'), texto: ks.map(function (x) { return x.nombre; }).join(', ') + '.',
+        etiqueta: t('masReciente'), cuando: fecha(k.fecha), titular: k.nombre, nota: k.emisor, abre: t('abrirCerts') } : null;
     }
     var p = proyecto(id); if (!p) return null;
-    var ls = logrosDe(id), l = ls[0], con = p.ia && p.ia.length ? 'hecho con ' + p.ia.join(' y ') : '';
-    return { img: portada(id), color: COLOR[p.tipo] || '#ccc', letra: p.nombre.charAt(0),
-      sobre: (TIPO[p.tipo] || 'Proyecto') + (p.estado ? ', ' + p.estado : ''), titulo: p.nombre, texto: p.que,
-      etiqueta: 'Último avance', cuando: l ? hace(dias(l.fecha)) : '', titular: l ? l.titulo : 'Todavía no tiene avances apuntados.',
-      nota: l ? (ls.length === 1 ? 'Es su primer avance' : ls.length + ' avances apuntados') + (con ? ', ' + con : '') + '.' : '',
-      abre: 'Abrir ' + p.nombre };
+    var ls = logrosDe(id), l = ls[0], con = conIA(p.ia);
+    return { img: portada(id), color: COLOR[p.tipo] || '#ccc', letra: nombreDe(p).charAt(0),
+      sobre: (t('tipo')[p.tipo] || t('proyecto')) + (p.estado ? ', ' + estadoDe(p) : ''), titulo: nombreDe(p), texto: tr('proyectos', p, 'que'),
+      etiqueta: t('ultimoAvance'), cuando: l ? hace(dias(l.fecha)) : '', titular: l ? tr('logros', l, 'titulo') : t('sinAvances'),
+      nota: l ? (ls.length === 1 ? t('primerAvance') : t('avances')(ls.length)) + (con ? ', ' + con : '') + '.' : '',
+      abre: t('abrirX')(nombreDe(p)) };
   }
   function pintarVistazo(id) {
     var v = vistazo(id); if (!v) return false;
@@ -543,11 +626,11 @@ var pantalla = (function () {
   function pintarLlamada() {
     var t = document.getElementById('llamada'), si = !!agenda();
     t.hidden = !si;
-    t.innerHTML = si ? '<p class="nota">¿Hablamos? Elige una hora libre en mi agenda.</p>' +
-      '<button class="boton principal reservar" type="button" data-abrir="reservar">Reservar una llamada</button>' : '';
+    t.innerHTML = si ? '<p class="nota">' + T[idioma].hablamos + '</p>' +
+      '<button class="boton principal reservar" type="button" data-abrir="reservar">' + T[idioma].reservar + '</button>' : '';
     hora.classList.toggle('con-cita', si);
-    hora.setAttribute('aria-label', si ? 'Centro de avisos: reservar una llamada' : 'Centro de avisos');
-    hora.title = si ? 'Reservar una llamada' : '';
+    hora.setAttribute('aria-label', si ? T[idioma].centroReservar : T[idioma].centro);
+    hora.title = si ? T[idioma].reservar : '';
   }
   // La agenda de citas de Google Calendar del perfil («reservas»), lista para ir dentro de una ventana.
   // Sólo https; a una de calendar.google.com le añade gv=true, que es lo que Google pide para incrustarla.
@@ -555,18 +638,20 @@ var pantalla = (function () {
     var x; try { x = new URL(d.perfil.reservas); } catch (e) { return ''; }
     if (x.protocol !== 'https:') return '';
     if (x.hostname === 'calendar.google.com' && !x.searchParams.has('gv')) x.searchParams.set('gv', 'true');
+    if (x.hostname === 'calendar.google.com') x.searchParams.set('hl', idioma);
     return x.href;
   }
 
   function pintarEscritorio() {
     var f = d.perfil;
     if (f.nombre) document.getElementById('nombre').textContent = f.nombre;
-    if (f.foto) inicio.querySelector('.sin-foto').outerHTML = '<img src="' + esc(f.foto) + '" alt="">';
+    var sinFoto = inicio.querySelector('.sin-foto');
+    if (f.foto && sinFoto) sinFoto.outerHTML = '<img src="' + esc(f.foto) + '" alt="">';
     var ultimo = d.logros[0];
-    document.getElementById('ultimo').textContent = ultimo ? 'Último avance: ' + fecha(ultimo.fecha) : '';
-    document.getElementById('pista').textContent = d.proyectos.length + ' proyectos y ' + d.logros.length + ' avances. Abre uno para ver su historia.';
-    var iconos = [{ id: 'leeme', nombre: 'Léeme', doc: true }].concat(d.proyectos.map(function (p) { return { id: p.id, nombre: p.nombre, p: p }; }));
-    if (d.certificaciones.length) iconos.push({ id: 'certificados', nombre: 'Certificados', doc: true });
+    document.getElementById('ultimo').textContent = ultimo ? t('ultimoFecha') + fecha(ultimo.fecha) : '';
+    document.getElementById('pista').textContent = t('pista')(d.proyectos.length, d.logros.length);
+    var iconos = [{ id: 'leeme', nombre: t('leeme'), doc: true }].concat(d.proyectos.map(function (p) { return { id: p.id, nombre: nombreDe(p), p: p }; }));
+    if (d.certificaciones.length) iconos.push({ id: 'certificados', nombre: t('certificados'), doc: true });
     document.getElementById('iconos').innerHTML = iconos.map(function (it) {
       var cara;
       // El Léeme lleva la foto de Daniel; Certificados, un diploma con su sello, sobre oscuro para que resalte.
@@ -587,35 +672,37 @@ var pantalla = (function () {
   function contenido(id) {
     if (id === 'leeme') {
       var f = d.perfil;
-      return { titulo: 'Léeme', ancho: 640, html: '<div class="leeme">' + (f.foto ? '<img src="' + esc(f.foto) + '" alt="Daniel Troncoso">' : '<span></span>') +
-        '<div><h3>' + esc(f.nombre) + '</h3><p class="rol">' + esc(f.rol) + '</p>' +
-        (f.quien ? '<h4>Quién soy</h4><p>' + esc(f.quien) + '</p>' : '') +
-        (f.porque ? '<h4>Por qué lo hago</h4><p>' + esc(f.porque) + '</p>' : '') +
-        (f.busca ? '<h4>Qué busco</h4><p>' + esc(f.busca) + '</p>' : '') +
-        '<p class="pie">' + (f.enlaces || []).map(function (e) { return '<a href="' + esc(e.url) + '" target="_blank" rel="noopener">Mi ' + esc(e.nombre) + '</a>'; }).join('') + '</p></div></div>' };
+      // El Léeme es la puerta de entrada: el idioma se elige en su barra, a la vista al llegar.
+      return { titulo: t('leeme'), ancho: 640, barra: selectorIdioma(), html: '<div class="leeme">' + (f.foto ? '<img src="' + esc(f.foto) + '" alt="Daniel Troncoso">' : '<span></span>') +
+        '<div><h3>' + esc(f.nombre) + '</h3><p class="rol">' + esc(tr('perfil', f, 'rol')) + '</p>' +
+        (f.quien ? '<h4>' + t('quienSoy') + '</h4><p>' + esc(tr('perfil', f, 'quien')) + '</p>' : '') +
+        (f.porque ? '<h4>' + t('porQue') + '</h4><p>' + esc(tr('perfil', f, 'porque')) + '</p>' : '') +
+        (f.busca ? '<h4>' + t('queBusco') + '</h4><p>' + esc(tr('perfil', f, 'busca')) + '</p>' : '') +
+        '<p class="pie">' + (f.enlaces || []).map(function (e) { return '<a href="' + esc(e.url) + '" target="_blank" rel="noopener">' + t('mi') + esc(e.nombre) + '</a>'; }).join('') + '</p></div></div>' };
     }
     if (id === 'certificados') {
-      return { titulo: 'Certificados', ancho: 560, html: '<div class="certs">' + d.certificaciones.map(function (k) {
-        return '<div class="cert">' + (k.badge ? '<img src="' + esc(k.badge) + '" alt="Insignia de ' + esc(k.nombre) + '">' : '<span></span>') +
-          '<div>' + (k.verificada ? '<span class="verif">Verificada</span>' : '') + '<span class="fecha">' + fecha(k.fecha) + '</span>' +
+      return { titulo: t('certificados'), ancho: 560, html: '<div class="certs">' + d.certificaciones.map(function (k) {
+        return '<div class="cert">' + (k.badge ? '<img src="' + esc(k.badge) + '" alt="' + t('insignia') + esc(k.nombre) + '">' : '<span></span>') +
+          '<div>' + (k.verificada ? '<span class="verif">' + t('verificada') + '</span>' : '') + '<span class="fecha">' + fecha(k.fecha) + '</span>' +
           '<h3>' + esc(k.nombre) + '</h3><p class="emisor">' + esc(k.emisor) + '</p>' +
-          (k.descripcion ? '<p class="desc">' + esc(k.descripcion) + '</p>' : '') +
-          (k.url ? '<a href="' + esc(k.url) + '" target="_blank" rel="noopener">Ver la credencial oficial</a>' : '') + '</div></div>';
+          (k.descripcion ? '<p class="desc">' + esc(tr('certificaciones', k, 'descripcion')) + '</p>' : '') +
+          (k.url ? '<a href="' + esc(k.url) + '" target="_blank" rel="noopener">' + t('credencial') + '</a>' : '') + '</div></div>';
       }).join('') + '</div>' };
     }
     if (id === 'reservar') {
       if (!agenda()) return null;
-      return { titulo: 'Reservar una llamada', ancho: 720, html: '<div class="reservas">' +
-        '<iframe src="' + esc(agenda()) + '" title="Agenda de Google Calendar para reservar una llamada"></iframe>' +
-        '<p class="pie">¿No carga? <a href="' + esc(d.perfil.reservas) + '" target="_blank" rel="noopener">Ábrela en Google Calendar</a>.</p></div>' };
+      return { titulo: t('reservar'), ancho: 720, html: '<div class="reservas">' +
+        '<iframe src="' + esc(agenda()) + '" title="' + t('agendaTitulo') + '"></iframe>' +
+        '<p class="pie">' + t('noCarga') + '<a href="' + esc(d.perfil.reservas) + '" target="_blank" rel="noopener">' + t('abrirla') + '</a>.</p></div>' };
     }
     var p = proyecto(id);
     if (!p) return null;
-    return { titulo: p.nombre, ancho: 860, html: '<div class="app">' +
-      '<p class="que">' + esc(p.que) + '</p>' + (p.historia ? '<p class="que">' + esc(p.historia) + '</p>' : '') +
+    var historia = tr('proyectos', p, 'historia');
+    return { titulo: nombreDe(p), ancho: 860, html: '<div class="app">' +
+      '<p class="que">' + esc(tr('proyectos', p, 'que')) + '</p>' + (historia ? '<p class="que">' + esc(historia) + '</p>' : '') +
       ((p.url || p.repo) ? '<div class="acciones">' +
-        (p.url ? '<a class="boton principal" href="' + esc(p.url) + '" target="_blank" rel="noopener">Verlo en vivo</a>' : '') +
-        (p.repo ? '<a class="boton" href="' + esc(p.repo) + '" target="_blank" rel="noopener">El código</a>' : '') + '</div>' : '') +
+        (p.url ? '<a class="boton principal" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + t('enVivo') + '</a>' : '') +
+        (p.repo ? '<a class="boton" href="' + esc(p.repo) + '" target="_blank" rel="noopener">' + t('codigo') + '</a>' : '') + '</div>' : '') +
       (p.video ? '<video class="demo" src="' + esc(p.video) + '" controls playsinline preload="metadata"' + (portada(id) ? ' poster="' + esc(portada(id)) + '"' : '') + '></video>' : '') +
       '<div class="historia"></div></div>' };
   }
@@ -625,15 +712,15 @@ var pantalla = (function () {
   function pintarHistoria(v) {
     var id = v.dataset.v, caja = v.querySelector('.historia');
     var hitos = hitosDe(id), todos = logrosDe(id), menores = todos.length - hitos.length;
-    if (!todos.length) { caja.innerHTML = '<div class="vacia">Este proyecto todavía no tiene avances apuntados. El primero saldrá aquí.</div>'; return; }
+    if (!todos.length) { caja.innerHTML = '<div class="vacia">' + t('vacia') + '</div>'; return; }
     var orden = hitos.slice().reverse();
     var lista = verTodos[id] ? todos : hitos;
     caja.innerHTML = '<div class="partes"><div><ol>' + lista.map(function (l, i) {
       var n = orden.indexOf(l);
       return '<li><button type="button" data-logro="' + esc(l.id) + '" aria-current="' + (i === 0) + '"' + (n < 0 ? ' class="menor"' : '') + '>' +
-        '<span class="num">' + (n < 0 ? '' : n + 1) + '</span><span>' + esc(l.titulo) + '<small>' + fecha(l.fecha) + (l.etapa ? ', ' + esc(l.etapa.toLowerCase()) : '') + '</small></span></button></li>';
+        '<span class="num">' + (n < 0 ? '' : n + 1) + '</span><span>' + esc(tr('logros', l, 'titulo')) + '<small>' + fecha(l.fecha) + (l.etapa ? ', ' + esc(etapaDe(l).toLowerCase()) : '') + '</small></span></button></li>';
     }).join('') + '</ol>' +
-      (menores > 0 ? '<button class="boton todos" type="button" data-todos>' + (verTodos[id] ? 'Ver sólo los pasos grandes' : menores === 1 ? 'Ver también el avance pequeño' : 'Ver también los ' + menores + ' avances pequeños') + '</button>' : '') +
+      (menores > 0 ? '<button class="boton todos" type="button" data-todos>' + (verTodos[id] ? t('soloGrandes') : menores === 1 ? t('unPequeno') : t('pequenos')(menores)) + '</button>' : '') +
       '</div><div class="vista"></div></div>';
     verLogro(v, lista[0].id);
   }
@@ -648,14 +735,14 @@ var pantalla = (function () {
     v.querySelectorAll('[data-logro]').forEach(function (b) { b.setAttribute('aria-current', String(b.dataset.logro === id)); });
     var cs = l.capturas || [];
     v.querySelector('.vista').innerHTML =
-      (cs.length ? '<div class="medio">' + medio(cs[0], 'Captura: ' + l.titulo) + '</div>' : '') +
+      (cs.length ? '<div class="medio">' + medio(cs[0], t('captura') + ': ' + tr('logros', l, 'titulo')) + '</div>' : '') +
       (cs.length > 1 ? '<div class="mini">' + cs.map(function (s, i) {
-        return '<button type="button" data-medio="' + esc(s) + '" aria-current="' + (i === 0) + '" aria-label="' + (esVideo(s) ? 'Vídeo ' : 'Captura ') + (i + 1) + '">' +
+        return '<button type="button" data-medio="' + esc(s) + '" aria-current="' + (i === 0) + '" aria-label="' + (esVideo(s) ? t('video') : t('captura')) + ' ' + (i + 1) + '">' +
           (esVideo(s) ? '<video src="' + esc(s) + '" muted playsinline preload="metadata"></video><span class="play" aria-hidden="true">▶</span>' : '<img src="' + esc(s) + '" alt="">') + '</button>';
       }).join('') + '</div>' : '') +
-      (cs.length ? '<a class="aparte" href="' + esc(cs[0]) + '" target="_blank" rel="noopener">Ver a tamaño completo</a>' : '') +
-      '<h3>' + esc(l.titulo) + '</h3><div class="cuando">' + fecha(l.fecha) + (l.ia && l.ia.length ? ', hecho con ' + esc(l.ia.join(' y ')) : '') + '</div>' +
-      (l.texto ? '<p>' + esc(l.texto) + '</p>' : '');
+      (cs.length ? '<a class="aparte" href="' + esc(cs[0]) + '" target="_blank" rel="noopener">' + t('completa') + '</a>' : '') +
+      '<h3>' + esc(tr('logros', l, 'titulo')) + '</h3><div class="cuando">' + fecha(l.fecha) + (conIA(l.ia) ? ', ' + esc(conIA(l.ia)) : '') + '</div>' +
+      (l.texto ? '<p>' + esc(tr('logros', l, 'texto')) + '</p>' : '');
   }
 
   // El visor. Se sale con «Cerrar», con Esc, tocando fuera de la captura o con Atrás: al abrirse deja
@@ -663,12 +750,12 @@ var pantalla = (function () {
   var visor = document.getElementById('visor'), lienzoVisor = document.getElementById('visorLienzo'), serie = [], cual = 0, tituloSerie = '';
   function pintarVisor() {
     var s = serie[cual];
-    document.getElementById('visorTitulo').textContent = (serie.length > 1 ? (cual + 1) + ' de ' + serie.length + ' · ' : '') + tituloSerie;
+    document.getElementById('visorTitulo').textContent = (serie.length > 1 ? (cual + 1) + t('de') + serie.length + ' · ' : '') + tituloSerie;
     visor.querySelectorAll('[data-paso]').forEach(function (b) { b.hidden = serie.length < 2; });
     lienzoVisor.classList.remove('real');
     lienzoVisor.innerHTML = esVideo(s)
       ? '<video src="' + esc(s) + '" controls playsinline></video>'
-      : '<img src="' + esc(s) + '" alt="' + esc('Captura: ' + tituloSerie) + '">';
+      : '<img src="' + esc(s) + '" alt="' + esc(t('captura') + ': ' + tituloSerie) + '">';
   }
   function pasarVisor(n) { if (serie.length > 1) { cual = (cual + n + serie.length) % serie.length; pintarVisor(); } }
   function verCompleta(v) {
@@ -714,17 +801,64 @@ var pantalla = (function () {
   function reloj() {
     var a = new Date(), r = document.getElementById('reloj');
     r.dateTime = a.toISOString();
-    r.innerHTML = '<b>' + a.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) + '</b>' + a.toLocaleDateString('es-ES');
+    r.innerHTML = '<b>' + a.toLocaleTimeString(t('locale'), { hour: '2-digit', minute: '2-digit' }) + '</b>' + a.toLocaleDateString(t('locale'));
   }
   reloj(); setInterval(reloj, 15000);
 
   // Cada proyecto tiene su dirección, #/<id>, para poder compartirlo.
   // La agenda también: #/reservar es el enlace que se manda para reservar una llamada.
   function ponerRuta(id) {
-    var p = proyecto(id), nombre = p ? p.nombre : id === 'reservar' && agenda() ? 'Reservar una llamada' : '';
+    var p = proyecto(id), nombre = p ? nombreDe(p) : id === 'reservar' && agenda() ? t('reservar') : '';
     var nueva = nombre ? '#/' + encodeURIComponent(id) : location.pathname + location.search;
     if (location.hash !== nueva) history.replaceState(null, '', nueva);
-    document.title = (nombre ? nombre + ', en el ' : '') + 'Portafolio de ' + (d.perfil.nombre || 'Daniel');
+    document.title = (nombre ? nombre + t('enEl') : '') + t('portafolioDe') + (d.perfil.nombre || 'Daniel');
+  }
+
+  // El selector del Léeme: los dos idiomas con su propio nombre, para que cada cual encuentre el suyo.
+  function selectorIdioma() {
+    return '<div class="idioma" role="group" aria-label="Idioma · Language">' +
+      '<button type="button" data-idioma="es" lang="es" aria-pressed="' + (idioma === 'es') + '">Español</button>' +
+      '<button type="button" data-idioma="en" lang="en" aria-pressed="' + (idioma === 'en') + '">English</button></div>';
+  }
+  // Los textos que no pinta nadie: la página los trae escritos en español y aquí se ponen en el idioma.
+  function textosFijos() {
+    document.documentElement.lang = idioma;
+    document.querySelector('meta[name="description"]').content = t('descripcion');
+    [['iconos', 'iconos'], ['abiertas', 'abiertas'], ['menu', 'inicio'], ['centro', 'centro'], ['visor', 'visor']].forEach(function (x) {
+      document.getElementById(x[0]).setAttribute('aria-label', t(x[1]));
+    });
+    document.querySelector('.tareas').setAttribute('aria-label', t('tareas'));
+    document.querySelector('[data-paso="-1"]').setAttribute('aria-label', t('anterior'));
+    document.querySelector('[data-paso="1"]').setAttribute('aria-label', t('siguiente'));
+    document.querySelector('[data-salir]').textContent = t('salir');
+  }
+  // Cambiar de idioma repinta todo en su sitio: las ventanas abiertas se quedan donde estaban, con el
+  // avance que se estaba mirando. La elección se guarda y va en la dirección (?lang=en), para compartirla.
+  function cambiarIdioma(nuevo) {
+    if (IDIOMAS.indexOf(nuevo) < 0 || nuevo === idioma) return;
+    idioma = nuevo;
+    try { localStorage.setItem('idioma', idioma); } catch (e) { /* sin almacenamiento: vale para esta visita */ }
+    var u = new URL(location.href);
+    u.searchParams.set('lang', idioma);
+    history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    textosFijos(); reloj(); pintarEscritorio(); pintarLlamada();
+    if (!menu.hidden) pintarMenu();
+    if (centro.dataset.de) pintarVistazo(centro.dataset.de);
+    Object.keys(abiertas).forEach(function (id) {
+      var v = abiertas[id], c = contenido(id); if (!c) return;
+      var mirando = v.querySelector('[data-logro][aria-current="true"]');
+      v.setAttribute('aria-label', c.titulo);
+      v.querySelector('.titulo h2').textContent = c.titulo;
+      v.querySelector('.cerrar').setAttribute('aria-label', t('cerrarX')(c.titulo));
+      v.querySelectorAll('[data-idioma]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.idioma === idioma)); });
+      v.querySelector('.cuerpo').innerHTML = c.html;
+      if (v.querySelector('.historia')) {
+        pintarHistoria(v);
+        if (mirando && v.querySelector('[data-logro="' + mirando.dataset.logro + '"]')) verLogro(v, mirando.dataset.logro);
+      }
+    });
+    pintarTareas();
+    var delante = document.querySelector('.ventana.activa'); ponerRuta(delante ? delante.dataset.v : null);
   }
 
   function abrir(id, x, y) {
@@ -740,7 +874,7 @@ var pantalla = (function () {
     var arriba = y != null ? y : 20 + n * 32;
     v.style.top = arriba + 'px';
     if (!movil.matches) v.style.maxHeight = (pantalla.alto - arriba - BARRA - 16) + 'px'; // que no se meta bajo la barra de tareas
-    v.innerHTML = '<div class="titulo"><h2>' + esc(c.titulo) + '</h2><button class="cerrar" type="button" aria-label="Cerrar ' + esc(c.titulo) + '">✕</button></div><div class="cuerpo">' + c.html + '</div>';
+    v.innerHTML = '<div class="titulo"><h2>' + esc(c.titulo) + '</h2>' + (c.barra || '') + '<button class="cerrar" type="button" aria-label="' + esc(t('cerrarX')(c.titulo)) + '">✕</button></div><div class="cuerpo">' + c.html + '</div>';
     document.getElementById('ventanas').appendChild(v);
     abiertas[id] = v;
     if (v.querySelector('.historia')) pintarHistoria(v);
@@ -757,6 +891,7 @@ var pantalla = (function () {
   }
 
   document.addEventListener('click', function (e) {
+    var cambio = e.target.closest('[data-idioma]'); if (cambio) { cambiarIdioma(cambio.dataset.idioma); return; }
     if (e.target.closest('#inicio')) { menuAbierto(menu.hidden); return; }
     if (!menu.hidden && !e.target.closest('#menu')) menuAbierto(false); // un clic fuera lo cierra
     if (e.target.closest('#hora')) { fijar(!fijo); return; }
@@ -802,7 +937,7 @@ var pantalla = (function () {
     var v = e.target.closest('.ventana'); if (!v) return;
     if (!v.classList.contains('activa')) { alFrente(v); ponerRuta(v.dataset.v); }
     var t = e.target.closest('.titulo');
-    if (!t || e.target.closest('.cerrar') || movil.matches) return;
+    if (!t || e.target.closest('.cerrar, .idioma') || movil.matches) return;
     var z = pantalla.z, dx = e.clientX / z - v.offsetLeft, dy = e.clientY / z - v.offsetTop; // el ratón va en píxeles de verdad; la ventana, en los de la pantalla a escala
     t.setPointerCapture(e.pointerId);
     function mover(ev) {
@@ -814,7 +949,10 @@ var pantalla = (function () {
   });
 
   function leer(f) { return fetch(f, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); }); }
-  Promise.all([leer('proyectos.json'), leer('logros.json')]).then(function (r) {
+  textosFijos(); reloj();
+  // Sin en.json la página sigue en pie: lo que no esté traducido sale en español.
+  Promise.all([leer('proyectos.json'), leer('logros.json'), leer('en.json').catch(function () { return {}; })]).then(function (r) {
+    en = r[2] || {};
     d.perfil = r[0].perfil || {};
     d.certificaciones = r[0].certificaciones || [];
     d.proyectos = r[0].proyectos || [];
@@ -828,9 +966,7 @@ var pantalla = (function () {
     else abrir('leeme', Math.max(140, Math.round((pantalla.ancho - Math.min(640, pantalla.ancho - 160)) / 2)), 40);
   }).catch(function (err) {
     // Abierta con doble clic (file://), el navegador no deja leer los JSON de al lado.
-    document.getElementById('pista').textContent = location.protocol === 'file:'
-      ? 'Abierta como fichero, el navegador no deja leer los proyectos. Para verla en este ordenador, sírvela con: node herramientas/logro.js ver'
-      : 'No se pudieron leer los proyectos (' + err.message + '). Recarga la página.';
+    document.getElementById('pista').textContent = location.protocol === 'file:' ? t('fichero') : t('noSeLeyo')(err.message);
   });
 })();
 </script>

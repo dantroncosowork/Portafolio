@@ -52,6 +52,12 @@ que entra en un commit queda para siempre en el historial. Todo lo hace
    mirado y lo dice: entonces su logro lleva `"revisadoPorDaniel": true`. No
    quites un `"nunca"` para que entre una captura.
 
+5b. La web también sale en inglés, y lo que no esté en `en.json` sale en
+   español. Añade en `C:/Users/dantr/Portafolio/en.json` → `logros` una entrada
+   con el `id` que imprimió el script y su `titulo` y `texto` en inglés. Si el
+   proyecto es nuevo, también en `proyectos` (su `que`, y su `nombre` si no es
+   un nombre propio).
+
 6. Comprueba que se puede publicar con
    `node C:/Users/dantr/Portafolio/herramientas/logro.js revisar`. Si dice
    «No se publica», arréglalo antes de decirle a Daniel que está listo.
@@ -61,6 +67,6 @@ que entra en un commit queda para siempre en el historial. Todo lo hace
    dejárselos a Claude Code, que hace el commit y revisa las capturas):
 
    ```
-   git -C C:/Users/dantr/Portafolio add proyectos.json herramientas/capturar.json logros.json capturas/<id>
+   git -C C:/Users/dantr/Portafolio add proyectos.json herramientas/capturar.json logros.json en.json capturas/<id>
    git -C C:/Users/dantr/Portafolio commit -m "Logro · <Nombre>: <título>"
    ```

@@ -18,7 +18,7 @@ if errorlevel 1 (
 )
 
 echo [2/4] Añadiendo cambios...
-git add index.html proyectos.json logros.json capturas/ herramientas/
+git add index.html proyectos.json logros.json en.json capturas/ herramientas/
 
 echo [3/4] Creando commit...
 git diff --cached --quiet || git commit -q -m "Actualización de logros y novedades del portafolio"
