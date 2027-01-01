@@ -1,5 +1,23 @@
 [
   {
+    "id": "2027-01-01-life-os-convierte-un-evento-de-tu",
+    "fecha": "2027-01-01",
+    "proyecto": "life-os",
+    "titulo": "Life OS convierte un evento de tu calendario en un pomodoro",
+    "texto": "Tocas un evento de hoy y Life OS reparte su tiempo en vueltas de 50 o 25 minutos, con la pausa que toca según lo que llevas enfocado, hasta la hora a la que acaba. Tras cada pausa sigues con un toque, y al terminar el evento queda tachado, sin escribir nada en Google. Hecho con Claude Code, probado sobre una copia de la app y recorrido en Chromium.",
+    "hito": true,
+    "etapa": "Nueva función",
+    "ia": [
+      "Claude Code"
+    ],
+    "capturas": [
+      "capturas/life-os/2027-01-01-life-os-convierte-un-evento-de-tu-1-ventana.png",
+      "capturas/life-os/2027-01-01-life-os-convierte-un-evento-de-tu-2-seguir.png",
+      "capturas/life-os/2027-01-01-life-os-convierte-un-evento-de-tu-3-terminar.png",
+      "capturas/life-os/2027-01-01-life-os-convierte-un-evento-de-tu-4-movil-penumbra.png"
+    ]
+  },
+  {
     "id": "2026-12-30-life-os-comprueba-antes-de-cada-commit",
     "fecha": "2026-12-30",
     "proyecto": "life-os",
